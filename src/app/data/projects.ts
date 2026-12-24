@@ -1,0 +1,122 @@
+import imgCharcoal from "../../assets/artwork-1.png";
+import imgCharcoal2 from "../../assets/artwork-2.png";
+import imgCharcoal3 from "../../assets/artwork-3.png";
+import imgCharcoal4 from "../../assets/artwork-4.png";
+import imgCharcoal5 from "../../assets/artwork-5.png";
+import imgCharcoal6 from "../../assets/artwork-6.png";
+import imgSite from "../../assets/pond-in-the-woods.png";
+import imgElemental from "../../assets/elemental-beauty.jpg";
+import imgJurix from "../../assets/jurix.jpg";
+import imgPortrait from "../../assets/rachel-rafik.webp";
+
+/**
+ * Every entry here becomes one planet on its own orbit ring in the galaxy.
+ * Add a project and a new ring + planet appears; while there are fewer than
+ * MIN_ORBITS projects the remaining rings get dim, unlit placeholder planets.
+ */
+export interface Project {
+  id: string;
+  name: string;
+  /** Short line shown under the name. */
+  tagline: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  /**
+   * More pictures for the cockpit monitor, in order, starting with `image`. With more
+   * than one, the monitor gets a pair of keys to wind through them.
+   */
+  gallery?: { src: string; alt: string }[];
+  /**
+   * How the monitor shows this project's pictures. "cover" (the default) crops them to fill
+   * the screen; "contain" shows each one whole, with blank screen where its shape differs.
+   */
+  fit?: "cover" | "contain";
+  tech?: string[];
+  link?: { label: string; href: string; external?: boolean };
+  /** Which kind of planet this project is. Left out, the kinds are dealt out in order. */
+  planet?: PlanetKind;
+}
+
+/** The planet kinds, in the order the galaxy deals them out. */
+export const PLANET_KINDS = ["terran", "ringed", "volcanic", "ice", "desert"] as const;
+export type PlanetKind = (typeof PLANET_KINDS)[number];
+
+export const MIN_ORBITS = 5;
+
+// DRAFT CONTENT: the first two entries are built from what is already on this
+// site, the last two from the projects' own READMEs. Replace / extend freely.
+export const projects: Project[] = [
+  {
+    id: "charcoal-portfolio",
+    name: "Charcoal Portfolio",
+    tagline: "Selected works in charcoal and graphite",
+    description:
+      "A gallery of six drawings, among them The Performer, Bound, Severed Soul and King Among Gods. Charcoal is my specialization, and this collection is where the art side of my work lives.",
+    image: imgCharcoal,
+    imageAlt: "The Performer, charcoal on paper",
+    gallery: [
+      { src: imgCharcoal, alt: "The Performer, charcoal on paper" },
+      { src: imgCharcoal2, alt: "Bound, charcoal on canvas" },
+      { src: imgCharcoal3, alt: "Severed Soul, charcoal on paper" },
+      { src: imgCharcoal4, alt: "The Chosen One, charcoal on paper" },
+      { src: imgCharcoal5, alt: "King Among Gods, graphite on paper" },
+      { src: imgCharcoal6, alt: "Skullborne, charcoal on paper" },
+    ],
+    fit: "contain",
+    tech: ["Charcoal", "Graphite", "Paper", "Canvas"],
+  },
+  {
+    id: "rrafik-tech",
+    name: "rrafik.tech",
+    tagline: "The site you are flying through",
+    description:
+      "My personal site: scroll-driven sections, a fullscreen menu, an art gallery with its own loading sequence, and now this galaxy.",
+    image: imgSite,
+    imageAlt: "Pond in the Woods, the painting on the home page",
+    tech: ["React", "TypeScript", "Vite", "TailwindCSS", "Motion", "Three.js"],
+    link: { label: "View the source", href: "https://github.com/rsrafik/rrafiktech", external: true },
+  },
+  {
+    id: "jurix",
+    name: "Jurix",
+    tagline: "Legal research for people without legal training",
+    description:
+      "A team project at Purdue. You describe your situation, confirm the facts the model pulls out of it, and Jurix searches statutes and case law for you. Every sentence of its answer links to the passage it came from, and a second pass removes any sentence its sources don't support. It also explains uploaded documents clause by clause.",
+    image: imgJurix,
+    imageAlt: "A courtroom, from the Jurix landing page",
+    tech: ["Next.js", "React", "FastAPI", "PostgreSQL", "pgvector", "Clerk"],
+    link: { label: "View the source", href: "https://github.com/ShreyAgarwal71/Jurix", external: true },
+    planet: "desert",
+  },
+  {
+    id: "elemental-beauty",
+    name: "Elemental Beauty",
+    tagline: "The site a Purdue cosmetic science club runs on",
+    description:
+      "Elemental Beauty is the student-run cosmetic science and formulation club I co-founded at Purdue, where I'm the software designer and engineer. The public page has soap bubbles drawn by a single hand-written WebGL shader. Behind it are the tools the club uses every day: lab sign-ups with waitlists, QR check-in, a shared calendar, dues and the treasurer's ledger.",
+    image: imgElemental,
+    imageAlt: "The Elemental Beauty landing page",
+    tech: ["Next.js", "React", "Tailwind", "Express", "Prisma", "PostgreSQL", "WebGL"],
+    link: { label: "Visit elementalbeauty.org", href: "https://elementalbeauty.org", external: true },
+    planet: "ice",
+  },
+];
+
+export const bio = {
+  name: "Rachel Rafik",
+  role: "Developer, Artist, Designer",
+  /** shown on the cockpit monitor while the ship holds station over the star */
+  portrait: imgPortrait,
+  portraitAlt: "Rachel Rafik",
+  paragraphs: [
+    "I'm a mixed-culture (50/50 mix) person born and raised in the US. I speak 3 languages, and my goal is to learn one per continent.",
+    "I'm a Computer Science major at Purdue University and have been coding for 6 years. I'm concentrating in Software Engineering and Machine Intelligence, with a strong interest in web and database development and machine learning. I have two minors: Management and Arabic.",
+    "I'm also an artist. My specialization is in charcoal.",
+  ],
+  links: [
+    { label: "GitHub", href: "https://github.com/rsrafik" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rachel-rafik-29841b2b1/" },
+    { label: "Résumé", href: "/Rachel_Rafik_Resume.pdf" },
+  ],
+};
