@@ -1,23 +1,20 @@
-import { createBrowserRouter } from "react-router";
-import { HomePage } from "./components/HomePage";
-import { PortfolioLayout } from "./components/PortfolioLayout";
-import { NotFoundLayout } from "./components/NotFoundLayout";
+import { createElement } from "react";
+import { createBrowserRouter, redirect } from "react-router";
 
 export const router = createBrowserRouter([
   {
+    // The galaxy is the whole site. Loaded on demand, so the page can paint before three.js arrives.
     path: "/",
-    Component: HomePage,
+    // black screen while the chunk downloads, so the galaxy never fades in from white
+    HydrateFallback: () => createElement("div", { style: { position: "fixed", inset: 0, background: "#000" } }),
+    lazy: async () => {
+      const { GalaxyLanding } = await import("./components/galaxy/GalaxyLanding");
+      return { Component: GalaxyLanding };
+    },
   },
   {
-    path: "/portfolio",
-    Component: PortfolioLayout,
-  },
-  {
-    path: "/projects",
-    Component: NotFoundLayout,
-  },
-  {
+    // every other address, old ones included, lands on the galaxy
     path: "*",
-    Component: NotFoundLayout,
+    loader: () => redirect("/"),
   },
 ]);
