@@ -1,0 +1,2352 @@
+@import url("https://fonts.googleapis.com/css2?family=Michroma&family=Exo+2:wght@300;400;500;600&family=Share+Tech+Mono&family=Barlow+Semi+Condensed:wght@600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* The Star Wars-style lettering used for names: Star Jedi (Boba Fonts, free for
+   personal use only), served from this site's own public/fonts/ folder. */
+@font-face {
+  font-family: "Star Jedi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/star_jedi/starjedi/Starjedi.ttf") format("truetype");
+}
+
+/* the outlined cut of the same lettering, for the name in the top left */
+@font-face {
+  font-family: "Star Jedi Outline";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/star_jedi/starjout/Starjout.ttf") format("truetype");
+}
+
+.gx-root {
+  --gx-display: "Michroma", "Eurostile", "Arial Narrow", sans-serif;
+  /* names only; its lowercase letters are the plain logo forms, so names are set in lowercase */
+  --gx-saga: "Star Jedi", "Michroma", "Eurostile", sans-serif;
+  --gx-body: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  /* planet captions: a tight geometric sans for the name over a tabular mono for the class */
+  --gx-caption: "Space Grotesk", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --gx-caption-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gx-mono: "Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* lettering cut into hardware: DIN 1451, the face of engraved panels and placards */
+  --gx-din: "Barlow Semi Condensed", "DIN Alternate", "Bahnschrift", "DIN Condensed", "Arial Narrow", sans-serif;
+  --gx-ink: #e8eef7;
+  --gx-ink-dim: #93a1b5;
+  --gx-line: rgba(160, 190, 230, 0.22);
+  /* the one colour of the mission computer's phosphor */
+  --gx-amber: #e5a95c;
+  --gx-term: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: var(--gx-ink);
+  font-family: var(--gx-body);
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.gx-root button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Liquid glass, after the iOS material: a clear capsule, not a frosted one.
+   The fill is almost nothing; what you see is the scene behind it, bent at
+   the rim by a lens (liquidGlass.ts fits one to each control), with a thin
+   specular edge that is brightest at the top-left and bottom-right. Browsers
+   that cannot refract a backdrop keep the light blur below instead. */
+.gx-liquid {
+  --glass-tint: 255, 255, 255;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(var(--glass-tint), 0.04);
+  -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.1);
+  backdrop-filter: blur(3px) saturate(180%) brightness(1.1);
+  box-shadow:
+    inset 0 5px 9px -6px rgba(255, 255, 255, 0.45),
+    inset 0 -7px 11px -8px rgba(var(--glass-tint), 0.4),
+    inset 6px 0 10px -9px rgba(255, 255, 255, 0.25),
+    inset -6px 0 10px -9px rgba(255, 255, 255, 0.25),
+    0 8px 22px -8px rgba(0, 0, 0, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.2s ease;
+}
+
+/* the specular rim: a 1px edge that catches light on two opposite corners */
+.gx-liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.22) 24%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.24) 78%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  opacity: 0.85;
+}
+
+.gx-liquid:hover {
+  background: rgba(var(--glass-tint), 0.1);
+  box-shadow:
+    inset 0 5px 10px -5px rgba(255, 255, 255, 0.6),
+    inset 0 -7px 12px -7px rgba(var(--glass-tint), 0.55),
+    inset 6px 0 10px -8px rgba(255, 255, 255, 0.3),
+    inset -6px 0 10px -8px rgba(255, 255, 255, 0.3),
+    0 10px 28px -8px rgba(0, 0, 0, 0.65),
+    0 0 22px -6px rgba(var(--glass-tint), 0.4);
+}
+
+.gx-liquid:hover::before {
+  opacity: 1;
+}
+
+.gx-liquid:active {
+  transform: scale(0.96);
+}
+
+.gx-root :focus-visible {
+  outline: 2px solid #9cc3ff;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.gx-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  /* No will-change here: with it the browser keeps the cockpit's layers at
+     whatever resolution a zoom left them, soft when enlarged and oversized
+     once back, and the oversized copies can crowd other layers out. */
+}
+
+.gx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.gx-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #eaf3ff 38%, #b9d4ff 100%);
+  z-index: 30;
+}
+
+/* ------------------------------------------------------------- overview UI */
+
+.gx-hud {
+  position: absolute;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.gx-root[data-phase="overview"] .gx-hud {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gx-brand {
+  top: clamp(18px, 3.2vh, 34px);
+  left: clamp(18px, 2.6vw, 40px);
+}
+
+.gx-brand-name {
+  font-family: "Star Jedi Outline", var(--gx-saga);
+  font-size: clamp(17px, 1.7vw, 25px);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  line-height: 1.2;
+}
+
+.gx-brand-role {
+  margin-top: 6px;
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gx-ink-dim);
+}
+
+.gx-nav {
+  top: clamp(16px, 3vh, 32px);
+  right: clamp(18px, 2.6vw, 40px);
+  display: flex;
+  gap: 10px;
+}
+
+.gx-nav a,
+.gx-nav button {
+  font-family: var(--gx-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #dbe6f5;
+  padding: 10px 18px;
+}
+
+.gx-nav a:hover,
+.gx-nav button:hover {
+  color: #fff;
+}
+
+.gx-hint {
+  left: 50%;
+  bottom: clamp(18px, 3.2vh, 34px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--gx-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gx-ink-dim);
+  text-shadow: 0 0 4px #000, 0 0 10px #000;
+}
+
+/* ------------------------------------------------------------------ labels */
+
+.gx-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.gx-root[data-phase="overview"] .gx-labels,
+.gx-root[data-phase="loading"] .gx-labels {
+  opacity: 1;
+}
+
+/* Planet names float as plain text. A soft pool of shadow behind each one
+   keeps it readable over the star field without drawing a box. */
+.gx-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 56px 20px;
+  border: 0;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.27) 22%,
+    rgba(0, 0, 0, 0.16) 45%,
+    rgba(0, 0, 0, 0.07) 68%,
+    rgba(0, 0, 0, 0.02) 86%,
+    transparent 100%
+  );
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  cursor: default;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  /* several planets can cover one label: keep only what none of them hides */
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* captions only: the planet itself is what you click */
+.gx-root[data-phase="overview"] .gx-label {
+  opacity: 1;
+}
+
+/* hairline joining the name to its planet */
+.gx-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 16px);
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #9cc3ff) 85%, transparent), transparent);
+}
+
+/* Both lines keep the line boxes of the lettering they replaced, so every
+   caption sits exactly where it did. */
+.gx-label-name {
+  font-family: var(--gx-caption);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 15.6px;
+  letter-spacing: 0.04em;
+  text-indent: 0.04em;
+  text-transform: uppercase;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* the text carries its own contrast: a dark halo with no offset, dense
+     next to the letters so their edges stay sharp */
+  text-shadow:
+    0 0 2px #000,
+    0 0 5px #000,
+    0 0 12px #000,
+    0 0 24px rgba(0, 0, 0, 0.9);
+  transition: color 0.25s ease;
+}
+
+.gx-label-sub {
+  font-family: var(--gx-caption-mono);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 11.4px;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent, #9cc3ff) 84%, #fff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow:
+    0 0 2px #000,
+    0 0 5px #000,
+    0 0 12px #000,
+    0 0 22px rgba(0, 0, 0, 0.85);
+  transition: color 0.25s ease;
+}
+
+.gx-label[data-hover="1"] .gx-label-name,
+.gx-label:hover .gx-label-name {
+  color: #fff;
+}
+
+.gx-label[data-hover="1"] .gx-label-sub,
+.gx-label:hover .gx-label-sub {
+  color: color-mix(in srgb, var(--accent, #9cc3ff) 62%, #fff);
+}
+
+.gx-label-sun {
+  --accent: #ffd9a0;
+}
+
+.gx-label-sun::after {
+  top: auto;
+  bottom: calc(100% - 16px);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 85%, transparent), transparent);
+}
+
+/* ----------------------------------------------------------------- loading */
+
+.gx-loading {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(40px, 9vh, 110px);
+  width: min(900px, 92vw);
+  padding: 28px 0 8px;
+  background: radial-gradient(ellipse 50% 52% at 50% 46%, rgba(0, 0, 0, 0.62), transparent 100%);
+  transform: translateX(-50%);
+  z-index: 14;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.gx-root[data-phase="loading"] .gx-loading {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* the same outlined Star Jedi lettering as the name in the top left */
+.gx-title {
+  font-family: "Star Jedi Outline", var(--gx-saga);
+  font-size: clamp(24px, 4vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  white-space: nowrap;
+  text-transform: lowercase;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.gx-progress,
+.gx-progress-meta {
+  width: min(520px, 82vw);
+  margin-inline: auto;
+}
+
+.gx-progress {
+  position: relative;
+  height: 1px;
+  margin-top: 26px;
+  background: rgba(160, 190, 230, 0.2);
+}
+
+.gx-progress span {
+  position: absolute;
+  inset: -0.5px 0;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #5c8fe0, #e8f1ff);
+  box-shadow: 0 0 12px rgba(140, 190, 255, 0.9);
+}
+
+.gx-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--gx-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gx-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.gx-skip {
+  --glass-tint: 190, 215, 255;
+  margin-top: 22px;
+  padding: 9px 22px;
+  font-family: var(--gx-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: #dbe6f5 !important;
+}
+
+.gx-skip:hover {
+  color: #fff !important;
+}
+
+/* ----------------------------------------------------------------- cockpit */
+
+/* registered as a colour so the cockpit's lighting can ease from one sky to the next */
+@property --sky-src {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #cfd6dc;
+}
+
+.gx-cockpit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  --console-h: clamp(320px, 51vh, 580px);
+}
+
+/* On the way in the cockpit is drawn ahead of time, so faintly that not one pixel of
+   it shows. Left for the moment it is revealed, drawing it for the first time, with
+   its textures and its pictures, would stutter the flash that it comes out of. */
+.gx-cockpit[data-armed="1"] {
+  opacity: 0.001;
+  transition: none;
+}
+
+/* It is switched on behind the arrival flash, at full white, and the flash clearing is
+   what reveals it: a fade of its own under that would only be more to draw. Leaving,
+   it fades out (the transition above). */
+.gx-cockpit[data-on="1"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+/* Once the ship is down a change of sky eases across the lighting. Every lit edge is
+   redrawn for each step of that, so the first colour, set under the flash, does not. */
+.gx-cockpit[data-on="1"][data-sky-ease="1"] {
+  transition: --sky-src 1.4s ease;
+}
+
+/* The windscreen glass. The reflections that cross each pane are drawn with the frame,
+   in the canopy SVG. Here: the haze along the sill where dust gathers, the amber of the
+   mission computer mirrored low in the glass, hairline scratches where the light
+   rakes across them, and the darkening towards the edges. */
+.gx-glass {
+  position: absolute;
+  inset: 0 0 calc(var(--console-h) - 6vh) 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 20% 7vh at 59% calc(100% - 8.5vh), rgb(229 169 92 / 0.07), transparent 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--sky) 15%, transparent) 2vh, transparent 13vh),
+    radial-gradient(ellipse 80% 90% at 50% 62%, transparent 58%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.gx-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tex-scratch) 60px 30px / 620px 620px;
+  opacity: 0.5;
+  -webkit-mask: linear-gradient(112deg, transparent 30%, #000 50%, rgba(0, 0, 0, 0.35) 64%, transparent 78%);
+  mask: linear-gradient(112deg, transparent 30%, #000 50%, rgba(0, 0, 0, 0.35) 64%, transparent 78%);
+}
+
+.gx-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--console-h) + 7vh);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+}
+
+.gx-console {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--console-h);
+  display: flex;
+  flex-direction: column;
+}
+
+.gx-monitor,
+.gx-terminal {
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.gx-monitor {
+  transform: rotateY(8deg) rotateX(3deg);
+  transform-origin: 100% 50%;
+  /* the tube is a fixed 4:3, as large as fits its cell; pictures are cropped to fill it
+     unless their project asks for them whole */
+  --screen-ar: 1.3333;
+  container-type: size;
+  align-items: center;
+  justify-content: center;
+  /* everything between the edge of the housing and the glass */
+  --bezel-pad: calc(var(--flange) + var(--chamfer) + var(--gasket));
+  /* room kept beside the housing for the feed keys, when there are any */
+  --keys: 0px;
+  --screen-w: min(100cqw - 2 * var(--bezel-pad) - var(--keys), (100cqh - 2 * var(--bezel-pad)) * var(--screen-ar));
+}
+
+.gx-monitor[data-keys="1"] {
+  --key-d: clamp(30px, 2.5vw, 40px);
+  --key-gap: clamp(9px, 0.9vw, 14px);
+  --keys: calc(var(--key-d) + var(--key-gap));
+}
+
+/* the housing and the keys that go with it: this is what an enlarged monitor is fitted to */
+.gx-monitor-unit {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--key-gap, 0px);
+  transform-style: preserve-3d;
+}
+
+.gx-monitor .gx-bezel {
+  flex: none;
+  display: block;
+  width: calc(var(--screen-w) + 2 * var(--bezel-pad));
+  cursor: zoom-in;
+  outline-offset: 6px;
+}
+
+.gx-monitor .gx-screen {
+  width: 100%;
+  aspect-ratio: var(--screen-ar);
+}
+
+.gx-terminal {
+  transform: rotateY(-7deg) rotateX(3deg);
+  transform-origin: 0 50%;
+  cursor: zoom-in;
+  outline-offset: 6px;
+}
+
+/* no focus ring on a screen that was clicked or tapped; the keyboard still gets one */
+.gx-root .gx-bezel[data-pointer="1"],
+.gx-root .gx-terminal[data-pointer="1"] {
+  outline: none;
+}
+
+/* whichever screen is enlarged turns square to the viewer */
+.gx-cockpit[data-zoomed="terminal"] .gx-terminal {
+  transform: none;
+  cursor: zoom-out;
+}
+
+.gx-cockpit[data-zoomed="monitor"] .gx-monitor {
+  transform: none;
+}
+
+.gx-cockpit[data-zoomed="monitor"] .gx-monitor .gx-bezel {
+  cursor: zoom-out;
+}
+
+.gx-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.04) brightness(0.96);
+  /* The pictures are frames on one strip, a thin black bar between them. --slot is how
+     many frames this one sits below the glass; winding the strip moves them all. */
+  transform: translateY(calc(var(--slot, 0) * 103%));
+  transition: transform 0.62s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* a picture shown whole: the tube stays dark wherever its shape leaves the screen bare */
+.gx-feed[data-fit="contain"] {
+  object-fit: contain;
+}
+
+/* ---- feed keys: two round pushbuttons beside the monitor, to wind through its pictures ---- */
+
+.gx-feedkeys {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.1vw, 16px);
+}
+
+/* the collar: a turned steel ring let into the panel, lit along its upper edge */
+.gx-feedkey {
+  --lamp: var(--gx-amber);
+  position: relative;
+  width: var(--key-d);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(180deg, #8a9299 0%, #3f464c 45%, #14171a 100%);
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 1px 0 var(--rim),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 1.5px 0 1px rgba(228, 233, 237, 0.13),
+    var(--lean) 3px 4px rgba(0, 0, 0, 0.85);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the bore the cap travels in */
+.gx-feedkey::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: #020203;
+  box-shadow: inset 0 2px 2px #000;
+}
+
+/* the cap: spun steel, standing proud of its collar until it is pushed */
+.gx-feedkey-cap {
+  position: absolute;
+  inset: 15%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 38%, rgba(0, 0, 0, 0.34) 100%),
+    conic-gradient(
+      from 24deg,
+      #8b949c,
+      #4b5258 12%,
+      #78818a 25%,
+      #3c4248 38%,
+      #8b949c 50%,
+      #4b5258 62%,
+      #78818a 75%,
+      #3c4248 88%,
+      #8b949c
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.75),
+    inset 0 2px 0 -1px var(--rim),
+    0 2px 0 #0b0c0e,
+    0 3px 0 #000,
+    var(--lean) 5px 4px rgba(0, 0, 0, 0.9);
+  transform: translateY(-2px);
+  /* it comes back up on its spring, a little past rest */
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.9, 0.5, 1),
+    box-shadow 0.16s ease-out,
+    filter 0.16s ease-out;
+}
+
+/* pushed: flush with the collar, in the collar's shadow, its own shadow gone */
+.gx-feedkey:active .gx-feedkey-cap,
+.gx-feedkey[data-pressed="1"] .gx-feedkey-cap {
+  transform: translateY(1px);
+  filter: brightness(0.86);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.85),
+    inset 0 3px 3px rgba(0, 0, 0, 0.6),
+    0 0 0 #0b0c0e,
+    0 0 0 #000,
+    0 1px 1px rgba(0, 0, 0, 0.9);
+  transition-duration: 0.05s;
+  transition-timing-function: ease-out;
+}
+
+.gx-feedkey svg {
+  width: 62%;
+  height: 62%;
+  overflow: visible;
+}
+
+/* the legend is a window cut through the cap, with a lamp behind it */
+.gx-feedkey-window {
+  fill: #070504;
+  stroke: #070504;
+  stroke-width: 4.6;
+  stroke-linejoin: round;
+}
+
+.gx-feedkey-lamp {
+  fill: color-mix(in srgb, var(--lamp) 72%, #fff);
+  stroke: color-mix(in srgb, var(--lamp) 72%, #fff);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  /* a tight bloom, no wider than the window it shines through */
+  filter: drop-shadow(0 0 1px var(--lamp)) drop-shadow(0 0 2.5px color-mix(in srgb, var(--lamp) 70%, transparent));
+  transition:
+    fill 0.12s,
+    stroke 0.12s,
+    filter 0.12s;
+}
+
+.gx-feedkey:hover .gx-feedkey-lamp,
+.gx-feedkey:focus-visible .gx-feedkey-lamp {
+  fill: color-mix(in srgb, var(--lamp) 46%, #fff);
+  stroke: color-mix(in srgb, var(--lamp) 46%, #fff);
+  filter: drop-shadow(0 0 1px var(--lamp)) drop-shadow(0 0 4px var(--lamp));
+}
+
+/* the contact closes and the lamp runs hot for as long as the key is down */
+.gx-feedkey:active .gx-feedkey-lamp,
+.gx-feedkey[data-pressed="1"] .gx-feedkey-lamp {
+  fill: #fff6e4;
+  stroke: #fff6e4;
+  filter: drop-shadow(0 0 1.5px var(--lamp)) drop-shadow(0 0 5px var(--lamp));
+}
+
+.gx-feedkey:focus-visible {
+  outline: 1px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+/* Over a giant the left screen is no screen at all. It is a second pane of
+   glass let into the console, and the cloud under the ship shows through it. */
+.gx-porthole {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* viewfinder marks: a 1px tick at each corner of the frame, as in a camera's finder */
+.gx-viewfinder {
+  --tick: rgba(238, 234, 222, 0.7);
+  --tick-l: clamp(8px, 1vw, 15px);
+  position: absolute;
+  inset: clamp(9px, 6.5%, 22px);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--tick), var(--tick)) left top / var(--tick-l) 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) left top / 1px var(--tick-l) no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right top / var(--tick-l) 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right top / 1px var(--tick-l) no-repeat,
+    linear-gradient(var(--tick), var(--tick)) left bottom / var(--tick-l) 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) left bottom / 1px var(--tick-l) no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right bottom / var(--tick-l) 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right bottom / 1px var(--tick-l) no-repeat;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7));
+}
+
+.gx-nosignal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--gx-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #5d6877;
+  background:
+    linear-gradient(rgba(120, 140, 170, 0.07) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgba(120, 140, 170, 0.07) 1px, transparent 1px) 0 0 / 22px 100%,
+    #06080b;
+}
+
+.gx-nosignal strong {
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 400;
+  color: #8a95a5;
+}
+
+.gx-nosignal span:last-child {
+  font-size: clamp(9px, 0.8vw, 11px);
+}
+
+.gx-nosignal-ring {
+  width: clamp(26px, 3.4vw, 46px);
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  border: 1px dashed #5d6877;
+  border-radius: 50%;
+  animation: gx-spin 14s linear infinite;
+}
+
+/* terminal */
+
+/* The mission computer is a monochrome amber tube: one phosphor colour throughout.
+   What matters more is set heavier, larger or brighter, never in another hue. */
+.gx-crt {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 42%, #150e05 0%, #090603 70%, #040301 100%);
+  color: var(--gx-amber);
+  font-family: var(--gx-term);
+  font-size: clamp(9.5px, 0.82vw, 12.5px);
+  font-weight: 400;
+  line-height: 1.5;
+  /* a tight halo only: phosphor bloom, without softening the letterforms */
+  text-shadow: 0 0 5px rgb(229 169 92 / 0.3);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gx-term-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(229 169 92 / 0.4) transparent;
+  padding: 1.05em 1.25em 0.8em;
+}
+
+.gx-term-line {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* what was typed at the prompt */
+.gx-term-line[data-tone="cmd"] {
+  color: rgb(229 169 92 / 0.62);
+}
+
+/* the title */
+.gx-term-line[data-tone="key"] {
+  margin-top: 0.15em;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* secondary lines */
+.gx-term-line[data-tone="dim"] {
+  color: rgb(229 169 92 / 0.6);
+}
+
+.gx-term-line[data-tone="body"] {
+  color: rgb(229 169 92 / 0.92);
+}
+
+/* the space between two paragraphs */
+.gx-term-line[data-tone="gap"] {
+  line-height: 0.65;
+}
+
+.gx-term-link {
+  color: var(--gx-amber);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(229 169 92 / 0.55);
+}
+
+/* reverse video, as a terminal marks a selection */
+.gx-term-link:hover,
+.gx-term-link:focus-visible {
+  background: var(--gx-amber);
+  color: #120c04;
+  text-decoration: none;
+  text-shadow: none;
+  outline: none;
+}
+
+.gx-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--gx-amber);
+  box-shadow: 0 0 7px rgb(229 169 92 / 0.55);
+  animation: gx-blink 1.1s steps(1) infinite;
+}
+
+/* lower deck */
+
+.gx-depart {
+  --glass-tint: 255, 150, 104;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(5px, 0.8vh, 9px) clamp(22px, 2.6vw, 38px);
+  font-family: var(--gx-display) !important;
+  font-size: clamp(9.5px, 0.95vw, 12.5px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffe3d3 !important;
+  white-space: nowrap;
+}
+
+.gx-depart svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+}
+
+.gx-depart:hover {
+  color: #fff !important;
+}
+
+/* ---- cockpit hardware -------------------------------------------------------
+   Three materials. The chassis and the window frame are powder-coated steel,
+   faceplates and screen housings are brushed anodised aluminium, and whatever a
+   hand touches is matte polymer.
+   One light: the planet outside the windscreen, above and ahead of the panel.
+   Upper edges catch it, in its colour. Shadows fall down the panel and lean away
+   from the centreline. */
+
+.gx-cockpit {
+  /* The daylight that falls into the cabin. --sky-src is the colour of the sky over the
+     landing site: measured through the windscreen while landed, the planet's own
+     atmosphere colour until there is a reading. A little white is mixed in, as scattered
+     light is paler than the sky it comes from. Every lit edge in the cockpit takes this colour. */
+  --sky: color-mix(in srgb, var(--sky-src, #cfd6dc) 66%, #eef2f5);
+  --rim: color-mix(in srgb, var(--sky) 62%, transparent);
+  --rim-soft: color-mix(in srgb, var(--sky) 24%, transparent);
+  --dust: color-mix(in srgb, var(--accent) 24%, #b5afa2);
+  /* sideways lean of cast shadows: negative left of the centreline, positive right */
+  --lean: 0px;
+  /* generated textures: lit powder coat, brushing, uneven wear, hairline scratches,
+     smears on glass, two masks (worn patches, chipped paint), and fasteners */
+  --tex-powder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' diffuseConstant='1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='-90' elevation='50'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='1.2 0 0 0 -0.419 1.2 0 0 0 -0.419 1.2 0 0 0 -0.419 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  --tex-brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 1.1' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.5' diffuseConstant='1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='-90' elevation='42'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='1.15 0 0 0 -0.270 1.15 0 0 0 -0.270 1.15 0 0 0 -0.270 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  --tex-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.013' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.5 0 0 0 -0.25 1.5 0 0 0 -0.25 1.5 0 0 0 -0.25 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='900' height='600' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --tex-scratch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M246.7 151.0l64.4 -14.3M378.9 391.7l-31.9 29.0M96.5 337.8l30.3 9.4M328.0 289.4l14.1 -3.1M400.9 402.3l21.1 -10.3M24.1 157.5l15.4 -6.4M343.6 199.7l-3.9 10.6M253.3 170.0l-10.8 17.6M25.0 246.5l-9.4 2.5M200.2 408.0l40.6 -14.3M113.6 138.3l11.5 -3.8M451.9 497.6l6.2 -1.8M91.2 349.3l30.3 -11.9M275.5 463.8l55.7 -14.9M265.4 57.0l19.4 7.5M134.8 94.8l13.3 -3.4M332.5 174.5l26.8 -9.9M396.5 283.2l9.2 3.3M382.6 381.4l24.7 23.1M42.5 218.7l6.7 -2.0M71.9 450.6l35.9 -7.5M208.7 69.4q57.6 -19.9 112.4 -46.7M367.0 108.2q-96.9 51.2 -198.3 92.8M383.2 181.4q-21.3 57.0 -46.0 112.7M89.7 221.3q64.4 50.7 127.0 103.5' stroke-opacity='0.1' stroke-width='0.5'/%3E%3Cpath d='M135.6 342.2l-5.0 44.5M108.6 19.7l-7.1 6.1M311.4 36.5l-12.1 9.9M188.4 244.3l-28.3 16.8M411.1 255.2l-5.5 1.6M131.0 163.8l-16.8 2.4M39.3 45.8l20.2 -7.5M256.6 434.2l26.6 -4.3M423.4 129.8l5.9 -1.0M136.8 278.1l18.6 -9.4M334.2 477.7l27.6 -11.0M296.7 454.9l37.2 14.8M278.5 146.6l5.1 -2.5M170.9 138.8l19.4 -10.0M41.3 323.2l22.1 -2.7M162.2 58.2l-27.3 34.6M57.1 283.7l-0.9 11.3' stroke-opacity='0.17' stroke-width='0.45'/%3E%3Cpath d='M381.7 375.6l-2.4 11.9M232.2 426.3l15.2 -4.9M405.5 177.8l13.0 -2.0M70.0 476.5l7.5 -3.1M68.2 60.8l-5.7 0.9M250.3 161.3l36.4 17.8M413.8 225.3l5.0 -0.7M272.8 197.3l4.3 3.0M360.8 324.1l48.0 -19.0M373.2 346.0l4.4 3.7M296.5 302.8l42.2 -21.0M348.3 229.0l18.8 -9.9M158.2 384.6l39.9 -10.3M483.9 232.1l-24.9 14.5M143.5 171.9l19.5 -5.1M219.8 370.8l31.0 -8.6M28.6 438.6q57.2 -30.6 118.4 -51.8M326.1 288.3q58.3 -19.0 109.5 -52.8' stroke-opacity='0.26' stroke-width='0.4'/%3E%3Cpath d='M135.4 103.6l6.4 -2.4M77.8 214.6l-7.7 4.8M371.4 330.0l6.1 -2.9M280.3 36.7l21.3 -3.6M92.4 39.0l40.3 8.0M33.7 421.0l-18.7 20.0M493.9 408.9l-25.9 6.0M80.6 416.9l28.8 -12.1M375.1 277.1l40.3 -19.1M297.7 272.1l-26.2 45.6M346.3 280.2l6.9 -2.3M461.2 462.5l29.0 -3.4M147.1 414.0l21.7 -5.7M112.1 387.0l15.9 -1.7M448.0 128.3l43.5 -15.7M342.5 358.6l45.2 -9.3M411.4 55.8l5.0 3.0M176.0 262.3l21.8 -2.9M421.0 54.9l35.9 -15.2M343.6 207.7l12.4 -6.1M385.3 200.0l17.7 2.8M450.7 266.7l18.8 1.7M459.3 41.7l-8.6 20.0M306.6 67.0l44.6 -6.2M315.3 418.5l18.5 -4.8M96.2 282.0l50.8 -24.1M150.1 178.8q65.4 -13.6 131.6 -22.3' stroke-opacity='0.4' stroke-width='0.35'/%3E%3C/g%3E%3C/svg%3E");
+  --tex-smudge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='3' seed='21'/%3E%3CfeColorMatrix values='0.16 0 0 0 -0.065 0.16 0 0 0 -0.065 0.16 0 0 0 -0.065 0 0 0 0 1'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='1' seed='5'/%3E%3CfeColorMatrix values='7 0 0 0 -5.5 7 0 0 0 -5.5 7 0 0 0 -5.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url%28%23a%29'/%3E%3Crect width='600' height='400' filter='url%28%23b%29' style='mix-blend-mode:screen' opacity='0.22'/%3E%3C/svg%3E");
+  --mask-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='3' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4.7'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  --mask-paint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' seed='29' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -12 7.5'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  --hex-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238a9299'/%3E%3Cstop offset='.45' stop-color='%233f464c'/%3E%3Cstop offset='1' stop-color='%2314171a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d3d8dc'/%3E%3Cstop offset='.4' stop-color='%237b838a'/%3E%3Cstop offset='1' stop-color='%232b2f33'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.5' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23b7bec4'/%3E%3Cstop offset='1' stop-color='%234b5258'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='12' cy='14.2' rx='9.6' ry='8.8' fill='%23000' opacity='.6'/%3E%3Ccircle cx='12' cy='12' r='9.2' fill='url%28%23w%29' stroke='%23040506' stroke-width='.8'/%3E%3Cpolygon points='18.90,12.00 15.45,17.98 8.55,17.98 5.10,12.00 8.55,6.02 15.45,6.02' fill='url%28%23h%29' stroke='%2308090a' stroke-width='.7' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='url%28%23c%29'/%3E%3Cpath d='M8.6 9.4A4.5 4.5 0 0 1 15.4 9.4' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hex-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238a9299'/%3E%3Cstop offset='.45' stop-color='%233f464c'/%3E%3Cstop offset='1' stop-color='%2314171a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d3d8dc'/%3E%3Cstop offset='.4' stop-color='%237b838a'/%3E%3Cstop offset='1' stop-color='%232b2f33'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.5' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23b7bec4'/%3E%3Cstop offset='1' stop-color='%234b5258'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='12' cy='14.2' rx='9.6' ry='8.8' fill='%23000' opacity='.6'/%3E%3Ccircle cx='12' cy='12' r='9.2' fill='url%28%23w%29' stroke='%23040506' stroke-width='.8'/%3E%3Cpolygon points='18.52,14.25 13.32,18.77 6.79,16.53 5.48,9.75 10.68,5.23 17.21,7.47' fill='url%28%23h%29' stroke='%2308090a' stroke-width='.7' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='url%28%23c%29'/%3E%3Cpath d='M8.6 9.4A4.5 4.5 0 0 1 15.4 9.4' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --hex-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238a9299'/%3E%3Cstop offset='.45' stop-color='%233f464c'/%3E%3Cstop offset='1' stop-color='%2314171a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d3d8dc'/%3E%3Cstop offset='.4' stop-color='%237b838a'/%3E%3Cstop offset='1' stop-color='%232b2f33'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.5' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23b7bec4'/%3E%3Cstop offset='1' stop-color='%234b5258'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='12' cy='14.2' rx='9.6' ry='8.8' fill='%23000' opacity='.6'/%3E%3Ccircle cx='12' cy='12' r='9.2' fill='url%28%23w%29' stroke='%23040506' stroke-width='.8'/%3E%3Cpolygon points='18.77,10.68 16.53,17.21 9.75,18.52 5.23,13.32 7.47,6.79 14.25,5.48' fill='url%28%23h%29' stroke='%2308090a' stroke-width='.7' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='url%28%23c%29'/%3E%3Cpath d='M8.6 9.4A4.5 4.5 0 0 1 15.4 9.4' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cdefs%3E%3CradialGradient id='r' cx='.44' cy='.26' r='.85'%3E%3Cstop offset='0' stop-color='%23a7afb6'/%3E%3Cstop offset='.38' stop-color='%23555d64'/%3E%3Cstop offset='1' stop-color='%2314171a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='8' cy='9.8' rx='5.8' ry='5' fill='%23000' opacity='.62'/%3E%3Ccircle cx='8' cy='8' r='4.7' fill='url%28%23r%29' stroke='%23030405' stroke-width='.7'/%3E%3C/svg%3E");
+  --nut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c9cfd4'/%3E%3Cstop offset='.42' stop-color='%23737b82'/%3E%3Cstop offset='1' stop-color='%2325292c'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2331363a'/%3E%3Cstop offset='1' stop-color='%23a3abb2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='21.53,17.50 12.00,23.00 2.47,17.50 2.47,6.50 12.00,1.00 21.53,6.50' fill='url%28%23h%29' stroke='%23050607' stroke-width='.8' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='7' fill='url%28%23b%29'/%3E%3Ccircle cx='12' cy='12' r='5.4' fill='%23050607'/%3E%3C/svg%3E");
+}
+
+.gx-side-l {
+  --lean: -2px;
+}
+
+.gx-side-r {
+  --lean: 2px;
+}
+
+.gx-monitor {
+  --lean: -0.7px;
+}
+
+.gx-terminal {
+  --lean: 0.7px;
+}
+
+/* ---- window frame linework (drawn in the canopy and glareshield SVGs) ---- */
+
+/* the light edge where a panel catches the sky */
+.gx-rim {
+  fill: none;
+  stroke: var(--sky);
+  stroke-opacity: 0.62;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.gx-rim-sky {
+  stroke-opacity: 0.9;
+  stroke-width: 1.6;
+}
+
+/* the same edge again, wide and soft: the bloom of a bright sky round a dark frame */
+.gx-rim-glow {
+  fill: none;
+  stroke: var(--sky);
+  stroke-opacity: 0.3;
+  stroke-width: 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: blur(3.5px);
+}
+
+/* a gap between two plates, and the lit lip of the plate beyond it */
+.gx-seam {
+  fill: none;
+  stroke: #000;
+  stroke-opacity: 0.9;
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.gx-seam-hi {
+  fill: none;
+  stroke: #cfd6dc;
+  stroke-opacity: 0.17;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* paint rubbed through to bare metal along an edge */
+.gx-wearline {
+  fill: none;
+  stroke: #dfe4e8;
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9 7 15 1 6 12 28 3 19 5 41 1 12;
+  vector-effect: non-scaling-stroke;
+}
+
+/* dust lying along a seam */
+.gx-dustline {
+  fill: none;
+  stroke: var(--dust);
+  stroke-opacity: 0.26;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 18 9 44 27 6 35 72 16 3 22;
+  vector-effect: non-scaling-stroke;
+}
+
+.gx-fx-shadow {
+  fill: #000;
+  opacity: 0.55;
+}
+
+/* the underside of the roof beam, lit from the cloud deck below */
+.gx-underside {
+  fill: color-mix(in srgb, var(--sky) 26%, #2a3035);
+}
+
+/* ---- chassis ---- */
+
+/* the glareshield: a faceted cowl with a hump over the instruments */
+.gx-lip {
+  flex: none;
+  width: 100%;
+  height: clamp(30px, 5.6vh, 58px);
+  margin-bottom: -1px;
+  overflow: visible;
+  filter: drop-shadow(0 -8px 18px rgba(0, 0, 0, 0.6));
+}
+
+.gx-console-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1vh, 12px);
+  padding: clamp(4px, 0.8vh, 10px) clamp(10px, 2vw, 36px) clamp(5px, 0.9vh, 10px);
+  background-color: #1f2326;
+  background-image:
+    var(--tex-scratch),
+    var(--tex-powder),
+    var(--tex-wear),
+    radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--sky) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, #363c41 0%, #262a2e 15%, #121416 100%);
+  background-size: 640px 640px, 256px 256px, 900px 600px, auto, auto;
+  background-blend-mode: normal, overlay, soft-light, normal, normal;
+  box-shadow: inset 0 14px 22px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* a column of rivets down each edge of the chassis */
+.gx-console-body::before {
+  content: "";
+  position: absolute;
+  inset: 14px 0 22px;
+  pointer-events: none;
+  background:
+    var(--rivet) left clamp(2px, 0.55vw, 12px) top / 8px 44px no-repeat space,
+    var(--rivet) right clamp(2px, 0.55vw, 12px) top / 8px 44px no-repeat space;
+}
+
+/* the cabin is dark: light falls off away from the windscreen and into the corners */
+.gx-console-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 130% at 50% 0%, transparent 54%, rgba(0, 0, 0, 0.46) 100%),
+    linear-gradient(180deg, transparent 64%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+.gx-dash {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(8px, 1.3vw, 22px);
+  max-width: 1620px;
+  width: 100%;
+  margin: 0 auto;
+  perspective: 1700px;
+}
+
+/* the join between the instrument panel and the pedestal: a dark gap, the lit lip
+   of the plate below it, and the dust that has settled there */
+.gx-gap {
+  position: relative;
+  flex: none;
+  height: 2px;
+  margin: 0 calc(-1 * clamp(10px, 2vw, 36px));
+  background: #010102;
+  box-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(214, 220, 226, 0.15);
+}
+
+.gx-gap::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0 -4px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, var(--dust) 42%, transparent 100%);
+  opacity: 0.3;
+  -webkit-mask: var(--mask-wear) 0 0 / 280px 280px;
+  mask: var(--mask-wear) 0 0 / 280px 280px;
+}
+
+/* ---- the instrument binnacle: a steel housing that carries both screens ---- */
+
+.gx-screens {
+  /* a screen housing, outside in: flat flange, chamfer down to the glass, rubber gasket */
+  --flange: clamp(7px, 0.85vw, 12px);
+  --chamfer: clamp(4px, 0.55vw, 8px);
+  --gasket: 3px;
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(12px, 1.8vw, 30px);
+  padding: clamp(14px, 1.9vh, 22px) clamp(14px, 1.5vw, 24px) clamp(12px, 1.7vh, 20px);
+  border-radius: 6px 6px 4px 4px;
+  background-color: #15181b;
+  background-image:
+    var(--tex-scratch),
+    var(--tex-powder),
+    var(--tex-wear),
+    linear-gradient(180deg, #0a0c0d 0%, #1b1f22 24%, #14171a 100%);
+  background-size: 512px 512px, 256px 256px, 800px 540px, auto;
+  background-position: 210px 60px, 0 0, 0 0, 0 0;
+  background-blend-mode: normal, overlay, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 12px 18px -6px rgba(0, 0, 0, 0.95),
+    inset 0 0 26px rgba(0, 0, 0, 0.7),
+    0 0 0 1.5px #000,
+    0 -1px 0 1.5px rgba(0, 0, 0, 0.7),
+    0 1.5px 0 1.5px var(--rim-soft);
+  perspective: 1500px;
+}
+
+/* a row of rivets under its top edge */
+.gx-screens::before {
+  content: "";
+  position: absolute;
+  inset: 3px 16px auto;
+  height: 7px;
+  pointer-events: none;
+  background: var(--rivet) center / 46px 7px space no-repeat;
+}
+
+/* dust drifted into its lower corners */
+.gx-screens::after {
+  content: "";
+  position: absolute;
+  inset: auto 1px 1px;
+  height: 7px;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--dust), transparent);
+  opacity: 0.2;
+  -webkit-mask: var(--mask-wear) 40px 0 / 240px 240px;
+  mask: var(--mask-wear) 40px 0 / 240px 240px;
+}
+
+/* the flange: brushed aluminium, bolted down at the corners, standing proud of its mount */
+.gx-bezel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: var(--flange);
+  border-radius: 5px;
+  background-color: #41484e;
+  background-image:
+    var(--tex-scratch),
+    var(--tex-brushed),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 7%, transparent 90%, rgba(0, 0, 0, 0.4) 100%),
+    linear-gradient(174deg, #79828a 0%, #4c535a 15%, #2b3034 52%, #1c1f22 82%, #353b40 100%);
+  background-size: 512px 512px, 360px 360px, auto, auto;
+  background-blend-mode: normal, overlay, normal, normal;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.2),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+    0 0 0 1px #000,
+    var(--lean) 3px 0 0 rgba(0, 0, 0, 0.65),
+    calc(var(--lean) * 4) 13px 18px rgba(0, 0, 0, 0.8);
+}
+
+.gx-bezel::before {
+  --bolt: calc(var(--flange) - 2px);
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  background:
+    var(--hex-a) left top / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-b) right top / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-c) left bottom / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-a) right bottom / var(--bolt) var(--bolt) no-repeat;
+}
+
+/* the wide housing takes a third bolt along each long side */
+.gx-terminal .gx-bezel::before {
+  background:
+    var(--hex-a) left top / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-b) right top / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-c) left bottom / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-a) right bottom / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-c) center top / var(--bolt) var(--bolt) no-repeat,
+    var(--hex-b) center bottom / var(--bolt) var(--bolt) no-repeat;
+}
+
+/* edge wear: the anodising rubbed through to bright metal, in patches */
+.gx-bezel::after,
+.gx-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(228, 233, 237, 0.6),
+    inset 0 0 3px 1px rgba(228, 233, 237, 0.18);
+  -webkit-mask: var(--mask-wear) 30px 90px / 280px 280px;
+  mask: var(--mask-wear) 30px 90px / 280px 280px;
+}
+
+/* the chamfer: four machined faces sloping in to the glass. The upper face looks down
+   and stays dark, the lower one looks up at the window and is lit. */
+.gx-well {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  padding: var(--gasket);
+  border: var(--chamfer) solid;
+  border-color: #050607 #1e2225 #4d555c #16191c;
+  border-radius: 4px;
+  background: #040405;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 1px 0 1px rgba(228, 233, 237, 0.16),
+    inset 0 0 0 1px #000,
+    inset 0 -1px 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* the terminal's amber falls on the faces that look at it */
+.gx-terminal .gx-well {
+  border-color:
+    #070605
+    color-mix(in srgb, var(--gx-amber) 13%, #1e2225)
+    color-mix(in srgb, var(--gx-amber) 17%, #4d555c)
+    color-mix(in srgb, var(--gx-amber) 13%, #16191c);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 1px 0 1px rgba(228, 233, 237, 0.16),
+    inset 0 0 0 1px #000,
+    inset 0 -1px 0 1px rgba(255, 255, 255, 0.05),
+    0 0 44px 2px rgb(229 169 92 / 0.09);
+}
+
+/* brushing carried round the chamfer */
+.gx-well::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--chamfer));
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--tex-brushed) 0 0 / 360px 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+.gx-monitor .gx-well {
+  display: block;
+}
+
+/* the tube face: glass with rounded corners, seated in the gasket */
+.gx-screen {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: clamp(6px, 0.8vw, 11px) / clamp(5px, 0.7vw, 10px);
+  background: #020304;
+  box-shadow:
+    0 0 0 1px #000,
+    0 1px 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* over the picture: scanlines, the darkening towards the edge of a curved tube, and
+   the shadow the housing throws on glass that sits below it */
+.gx-screen-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 76% 76% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.5) 100%);
+  box-shadow:
+    inset 0 11px 14px -4px rgba(0, 0, 0, 0.92),
+    inset 6px 0 10px -6px rgba(0, 0, 0, 0.8),
+    inset -6px 0 10px -6px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* the refresh band that crawls down a tube */
+.gx-screen-fx::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.055) 95%, transparent 100%);
+  transform: translateY(-110%);
+  animation: gx-refresh 8s linear infinite;
+}
+
+.gx-terminal .gx-screen-fx::before {
+  animation-delay: -3.1s;
+}
+
+/* what the glass reflects: the windscreen in its upper curve, a strut edge, the glint
+   on the corner of the bulge, dust and smears */
+.gx-screen-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 64% 30% at 50% -7%,
+      color-mix(in srgb, var(--sky) 32%, transparent) 0%,
+      color-mix(in srgb, var(--sky) 10%, transparent) 55%,
+      transparent 100%
+    ),
+    linear-gradient(104deg, transparent 61%, rgba(255, 255, 255, 0.05) 62.5%, rgba(255, 255, 255, 0.012) 73%, transparent 74%),
+    radial-gradient(ellipse 30% 24% at 11% 10%, rgba(255, 255, 255, 0.075), transparent 70%),
+    var(--tex-smudge) center / cover;
+}
+
+/* A pane of glass has no scanlines and no refresh band. It keeps the shadow of
+   its housing, darkens a little towards its edges, and catches two thin streaks. */
+.gx-monitor[data-window="1"] .gx-screen-fx {
+  background: radial-gradient(ellipse 92% 96% at 50% 54%, transparent 64%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+.gx-monitor[data-window="1"] .gx-screen-fx::before {
+  display: none;
+}
+
+.gx-monitor[data-window="1"] .gx-screen-fx::after {
+  background:
+    linear-gradient(104deg, transparent 61%, rgba(255, 255, 255, 0.06) 62.5%, rgba(255, 255, 255, 0.014) 73%, transparent 74%),
+    linear-gradient(104deg, transparent 17%, rgba(255, 255, 255, 0.03) 18%, rgba(255, 255, 255, 0.008) 24%, transparent 25%);
+}
+
+/* ---- side panels: aluminium faceplates, turned in towards the seat ---- */
+
+.gx-side {
+  position: relative;
+  width: clamp(120px, 10.6vw, 178px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(5px, 0.9vh, 10px);
+  padding: clamp(13px, 1.6vh, 16px) clamp(9px, 0.8vw, 12px);
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: #383e44;
+  background-image:
+    var(--tex-scratch),
+    var(--tex-brushed),
+    var(--tex-wear),
+    linear-gradient(180deg, #6a737b 0%, #474e55 9%, #30353a 46%, #1b1e21 100%);
+  background-size: 512px 512px, 360px 360px, 700px 500px, auto;
+  background-position: 120px 40px, 0 0, 0 0, 0 0;
+  background-blend-mode: normal, overlay, soft-light, normal;
+  box-shadow:
+    inset 0 1px 0 var(--rim),
+    inset 0 2px 2px -1px rgba(255, 255, 255, 0.16),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    inset -1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+    inset 0 -22px 26px -14px rgba(0, 0, 0, 0.55),
+    0 0 0 1.5px #000,
+    0 1.5px 0 1.5px var(--rim-soft),
+    calc(var(--lean) * 2) 10px 18px rgba(0, 0, 0, 0.7);
+}
+
+.gx-side-l {
+  transform: rotateY(24deg);
+  transform-origin: 100% 50%;
+  background-position: 300px 220px, 0 0, 0 0, 0 0;
+}
+
+.gx-side-r {
+  transform: rotateY(-24deg);
+  transform-origin: 0 50%;
+}
+
+.gx-side::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  background:
+    var(--hex-b) left top / 9px 9px no-repeat,
+    var(--hex-a) right top / 9px 9px no-repeat,
+    var(--hex-a) left bottom / 9px 9px no-repeat,
+    var(--hex-c) right bottom / 9px 9px no-repeat;
+}
+
+.gx-side::after {
+  -webkit-mask-position: 170px 20px;
+  mask-position: 170px 20px;
+}
+
+/* an instrument group: a pocket milled into the faceplate, black inside. The upper
+   wall throws a shadow in, the lower lip catches the light, dust sits on the floor. */
+.gx-module {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 7px 7px;
+  border-radius: 3px;
+  background-color: #0e1012;
+  background-image: var(--tex-powder), linear-gradient(180deg, #050607 0%, #121518 42%, #181b1e 100%);
+  background-size: 180px 180px, auto;
+  background-blend-mode: overlay, normal;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 5px 6px -1px rgba(0, 0, 0, 0.95),
+    inset 0 -1px 0 1px rgba(255, 255, 255, 0.05),
+    0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 1px 0 var(--rim-soft);
+}
+
+.gx-module::after {
+  content: "";
+  position: absolute;
+  inset: auto 1px 1px;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--dust), transparent);
+  opacity: 0.3;
+  -webkit-mask: var(--mask-wear) 0 0 / 150px 150px;
+  mask: var(--mask-wear) 0 0 / 150px 150px;
+}
+
+/* A label is a placard: a strip of dark anodised aluminium, brushed along its length
+   and held by a rivet at each end. It stands a sheet's thickness off the panel, so it
+   has a lit upper edge and a shadow of its own. */
+.gx-placard {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 11px 2.5px;
+  border-radius: 1.5px;
+  background-color: #1e2225;
+  background-image:
+    var(--rivet),
+    var(--rivet),
+    var(--tex-scratch),
+    var(--tex-brushed),
+    linear-gradient(180deg, #3b4147 0%, #262a2e 22%, #191c1f 100%);
+  background-size: 5px 5px, 5px 5px, 512px 512px, 360px 150px, auto;
+  background-position: left 3px center, right 3px center, 70px 190px, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  background-blend-mode: normal, normal, normal, overlay, normal;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--sky) 40%, transparent),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    0 0 0 0.5px #000,
+    var(--lean) 2px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* Its lettering is laser-engraved and filled with off-white paint. The filter (defined
+   with the canopy) thins the paint in streaks along the grain, shades the upper wall
+   of each cut by a pixel and lights its lower lip, so the letters sit below the surface. */
+.gx-engraved {
+  display: block;
+  overflow: hidden;
+  font-family: var(--gx-din);
+  font-size: clamp(8.5px, 0.66vw, 9.5px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e9e4d6;
+  filter: url(#gx-engrave);
+}
+
+/* caution and advisory lights: ribbed lenses in a black frame */
+.gx-annun {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.gx-annun i {
+  padding: 3px 0 2px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 2px),
+    linear-gradient(180deg, #101214, #050607);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.09),
+    0 -1px 0 rgba(0, 0, 0, 0.8);
+  font-family: var(--gx-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #3a4148;
+}
+
+.gx-annun i[data-s="ok"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 2px),
+    radial-gradient(ellipse at 50% 60%, #124a2e 0%, #06170e 80%);
+  color: #9af0c4;
+  text-shadow: 0 0 6px rgba(111, 224, 168, 0.8);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 7px rgba(111, 224, 168, 0.22);
+}
+
+.gx-annun i[data-s="warn"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 2px),
+    radial-gradient(ellipse at 50% 60%, #4d3208 0%, #170f03 80%);
+  color: #ffcf82;
+  text-shadow: 0 0 6px rgba(255, 180, 80, 0.8);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 7px rgba(255, 180, 80, 0.22);
+  animation: gx-warn 2.6s steps(1) infinite;
+}
+
+/* toggle switches: a chrome bat through a hex nut, throwing its shadow down the panel */
+.gx-switches {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 0 1px;
+}
+
+.gx-switches i {
+  position: relative;
+  width: 14px;
+  height: clamp(24px, 3.3vh, 32px);
+  filter: drop-shadow(var(--lean) 3px 1.5px rgba(0, 0, 0, 0.9));
+}
+
+.gx-switches i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  background: var(--nut) center / contain no-repeat;
+}
+
+.gx-switches i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 47%;
+  margin-left: -2.5px;
+  border-radius: 1.5px 1.5px 3px 3px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 38%),
+    linear-gradient(90deg, #3a4146 0%, #f3f5f7 38%, #a8b0b7 58%, #33393e 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* thrown up: the tip is nearer the window and takes its colour */
+.gx-switches i[data-on="1"]::after {
+  top: auto;
+  bottom: 50%;
+  border-radius: 3px 3px 1.5px 1.5px;
+  background:
+    linear-gradient(180deg, var(--sky) 0, transparent 2.5px),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, transparent 38%),
+    linear-gradient(90deg, #3a4146 0%, #f3f5f7 38%, #a8b0b7 58%, #33393e 100%);
+  box-shadow: none;
+}
+
+/* rotary knobs: a knurled polymer skirt, a spun aluminium cap, index dots round it */
+.gx-knobs {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 0 5px;
+}
+
+.gx-knob {
+  position: relative;
+  width: clamp(20px, 1.9vw, 27px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#08090a 0 6deg, #3f464c 6deg 12deg);
+  outline: 1px dotted rgba(222, 227, 231, 0.42);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 2px 1px -1px var(--rim),
+    var(--lean) 5px 4px rgba(0, 0, 0, 0.92),
+    calc(var(--lean) * 2.5) 10px 9px rgba(0, 0, 0, 0.5);
+}
+
+.gx-knob::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, var(--rim-soft), transparent 45%),
+    conic-gradient(
+      from 24deg,
+      #8d969e,
+      #2a2f33 12%,
+      #6e777f 25%,
+      #1e2225 38%,
+      #8d969e 50%,
+      #2a2f33 62%,
+      #6e777f 75%,
+      #1e2225 88%,
+      #8d969e
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    inset 0 2px 0 -1px var(--rim),
+    0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.gx-knob::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 3px;
+  width: 2px;
+  height: 36%;
+  border-radius: 1px;
+  background: #f2f5f7;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% calc(100% + 1.5px);
+  transform: rotate(var(--a, 0deg));
+}
+
+/* keypad: polymer caps standing in a tray, each with a lit top edge, a visible side
+   and a shadow. Legends on the keys used most have rubbed thin. */
+.gx-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px 3px;
+  padding: 5px 6px 8px;
+}
+
+.gx-keys i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  border-radius: 2.5px;
+  background-color: #25292d;
+  background-image: var(--tex-powder), radial-gradient(130% 100% at 50% 0%, #454c52 0%, #272b2f 55%, #1a1d20 100%);
+  background-size: 96px 96px, auto;
+  background-blend-mode: overlay, normal;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--sky) 46%, transparent),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.6),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 0 0 0.5px #000,
+    0 2px 0 #07080a,
+    var(--lean) 4px 3px rgba(0, 0, 0, 0.9);
+  font-family: var(--gx-mono);
+  font-size: 8px;
+  font-style: normal;
+  color: rgba(226, 231, 235, 0.74);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.gx-keys i:nth-child(5n + 2),
+.gx-keys i:nth-child(7) {
+  color: rgba(226, 231, 235, 0.4);
+}
+
+.gx-gauges {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  padding-bottom: 3px;
+}
+
+/* a gauge: black face and painted scale under domed glass, in a machined ring */
+.gx-dial {
+  position: relative;
+  width: clamp(38px, 3.8vw, 54px);
+  aspect-ratio: 1;
+  border: 3px solid;
+  border-color: color-mix(in srgb, var(--sky) 50%, #8d969e) #4e565d #1a1d20 #464d54;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 62% 34% at 50% 13%, color-mix(in srgb, var(--sky) 36%, transparent), transparent 100%) padding-box,
+    radial-gradient(circle at 30% 78%, rgba(255, 255, 255, 0.06), transparent 30%) padding-box,
+    radial-gradient(circle, #23272b 0 7%, #08090b 8% 50%, transparent 52%) padding-box,
+    radial-gradient(circle, transparent 0 70%, #08090b 72%) padding-box,
+    conic-gradient(from 225deg, var(--accent) calc(var(--v) * 270deg), #2a3037 0 270deg, transparent 0) padding-box,
+    #050607 padding-box;
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 0 0 1px #000,
+    inset 0 4px 5px rgba(0, 0, 0, 0.9),
+    var(--lean) 4px 5px rgba(0, 0, 0, 0.9);
+}
+
+/* scale marks */
+.gx-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 224deg, rgba(232, 238, 247, 0.75) 0 2.5deg, transparent 2.5deg 30deg);
+  -webkit-mask:
+    radial-gradient(circle, transparent 0 77%, #000 79% 93%, transparent 95%),
+    conic-gradient(from 222deg, #000 0 276deg, transparent 0);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle, transparent 0 77%, #000 79% 93%, transparent 95%),
+    conic-gradient(from 222deg, #000 0 276deg, transparent 0);
+  mask-composite: intersect;
+}
+
+.gx-dial::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5px;
+  height: 38%;
+  background: #e8eef7;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+  transform-origin: 50% 0;
+  transform: rotate(calc(45deg + var(--v) * 270deg));
+  animation: gx-needle 3.4s ease-in-out infinite alternate;
+}
+
+.gx-readouts {
+  gap: 4px;
+}
+
+/* small displays behind glass, set below the surface */
+.gx-readouts span {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #020303, #080a0b);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 4px 5px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.1),
+    0 -1px 0 rgba(0, 0, 0, 0.8);
+  font-family: var(--gx-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gx-readouts span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(168deg, color-mix(in srgb, var(--sky) 13%, transparent) 0%, transparent 34%);
+}
+
+.gx-readouts b {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #5b6570;
+}
+
+.gx-readouts em {
+  font-size: clamp(9px, 0.8vw, 11px);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: #6fe0a8;
+  text-shadow: 0 0 8px rgba(111, 224, 168, 0.5);
+}
+
+/* a red anodised pull handle, knurled for grip, between two steel posts */
+.gx-guard {
+  align-items: stretch;
+}
+
+.gx-lever {
+  position: relative;
+  height: 13px;
+  margin: 3px 9px 5px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, color-mix(in srgb, var(--sky) 45%, #ff8d7e) 0%, #d23426 28%, #8c1a11 72%, #4a0c07 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px #000,
+    var(--lean) 5px 4px rgba(0, 0, 0, 0.9);
+}
+
+.gx-lever::before,
+.gx-lever::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 19px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, var(--rim) 0, transparent 2px),
+    linear-gradient(90deg, #4a5258, #d2d7db 42%, #4f575e);
+  box-shadow:
+    0 0 0 0.5px #000,
+    var(--lean) 4px 3px rgba(0, 0, 0, 0.9);
+}
+
+.gx-lever::before {
+  left: -8px;
+}
+
+.gx-lever::after {
+  right: -8px;
+}
+
+/* louvred air vent: each slat lit along its upper edge */
+.gx-vent {
+  height: clamp(18px, 2.6vh, 26px);
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    #000 0 3px,
+    color-mix(in srgb, var(--sky) 34%, #4a5259) 3px 4px,
+    #1b1e21 4px 6px
+  );
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 4px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ---- centre pedestal ---- */
+
+.gx-deck {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* hazard striping: paint, chipped */
+.gx-hazard {
+  height: 8px;
+  border-radius: 1px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0, transparent 2px),
+    repeating-linear-gradient(-45deg, #b98f2b 0 8px, #17191b 8px 16px);
+  opacity: 0.66;
+  -webkit-mask: var(--mask-paint) 0 0 / 220px 220px;
+  mask: var(--mask-paint) 0 0 / 220px 220px;
+}
+
+/* the departure control sits in a pocket with a machined collar */
+.gx-bay {
+  padding: 2px 5px;
+  border: 2px solid;
+  border-color: #0c0d0f #2c3135 color-mix(in srgb, var(--sky) 22%, #4d555c) #2c3135;
+  border-radius: 999px;
+  background-color: #0a0b0d;
+  background-image: var(--tex-powder);
+  background-size: 256px 256px;
+  background-blend-mode: overlay;
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 3px 7px #000,
+    inset 0 0 0 1px #000,
+    0 0 0 1px #000;
+}
+
+@keyframes gx-warn {
+  50% {
+    color: #6b5326;
+    text-shadow: none;
+  }
+}
+
+@keyframes gx-needle {
+  from {
+    transform: rotate(calc(45deg + var(--v) * 270deg - 1.6deg));
+  }
+  to {
+    transform: rotate(calc(45deg + var(--v) * 270deg + 1.6deg));
+  }
+}
+
+@keyframes gx-refresh {
+  to {
+    transform: translateY(560%);
+  }
+}
+
+/* short windows: drop the extra hardware so nothing is cut off */
+@media (max-height: 800px) {
+  .gx-opt {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-annun i,
+  .gx-dial::after {
+    animation: none !important;
+  }
+
+  .gx-screen-fx::before {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- fallback */
+
+.gx-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px;
+  text-align: center;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.gx-fallback ul {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  padding: 0;
+  list-style: none;
+}
+
+.gx-fallback li {
+  display: grid;
+  gap: 4px;
+  color: var(--gx-ink-dim);
+}
+
+.gx-fallback strong {
+  font-family: var(--gx-display);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--gx-ink);
+}
+
+.gx-fallback a {
+  color: #9cc3ff;
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@keyframes gx-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes gx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------- small screens */
+
+@media (max-width: 820px), (max-aspect-ratio: 9 / 10) {
+  .gx-cockpit {
+    --console-h: 64vh;
+  }
+
+  .gx-pillars,
+  .gx-hazard {
+    display: none;
+  }
+
+  /* a shallower glareshield leaves the height to the mission computer */
+  .gx-lip {
+    height: clamp(26px, 4.4vh, 44px);
+  }
+
+  /* A compact flight deck. The binnacle's housing moves out to the whole dash, so one
+     plate carries everything: the preview monitor in the middle of the upper row with an
+     instrument panel bolted on either side of it, and the mission computer across the
+     full width underneath. The panels are the desktop ones, cut down to two groups each. */
+  .gx-dash {
+    --side-w: clamp(92px, 25.6vw, 150px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(min-content, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(8px, 1.2vh, 12px) clamp(6px, 1.8vw, 14px);
+    padding: clamp(13px, 1.8vh, 18px) clamp(8px, 2.2vw, 16px) clamp(9px, 1.3vh, 14px);
+    perspective: none;
+    border-radius: 6px 6px 4px 4px;
+    background-color: #15181b;
+    background-image:
+      var(--tex-scratch),
+      var(--tex-powder),
+      var(--tex-wear),
+      linear-gradient(180deg, #0a0c0d 0%, #1b1f22 24%, #14171a 100%);
+    background-size: 512px 512px, 256px 256px, 800px 540px, auto;
+    background-position: 210px 60px, 0 0, 0 0, 0 0;
+    background-blend-mode: normal, overlay, soft-light, normal;
+    box-shadow:
+      inset 0 0 0 1px #000,
+      inset 0 12px 18px -6px rgba(0, 0, 0, 0.95),
+      inset 0 0 26px rgba(0, 0, 0, 0.7),
+      0 0 0 1.5px #000,
+      0 -1px 0 1.5px rgba(0, 0, 0, 0.7),
+      0 1.5px 0 1.5px var(--rim-soft);
+  }
+
+  /* the housing's row of rivets */
+  .gx-dash::before {
+    content: "";
+    position: absolute;
+    inset: 3px 14px auto;
+    height: 7px;
+    pointer-events: none;
+    background: var(--rivet) center / 40px 7px space no-repeat;
+  }
+
+  /* the binnacle gives its place up: its two screens sit straight on the dash */
+  .gx-screens {
+    display: contents;
+  }
+
+  .gx-screens::before,
+  .gx-screens::after {
+    display: none;
+  }
+
+  .gx-side-l {
+    grid-area: 1 / 1;
+  }
+
+  .gx-monitor {
+    grid-area: 1 / 2;
+    /* the feed keys go under the housing here, so they cost the picture no width */
+    --screen-w: min(100cqw - 2 * var(--bezel-pad), (100cqh - 2 * var(--bezel-pad) - var(--keys)) * var(--screen-ar));
+  }
+
+  .gx-side-r {
+    grid-area: 1 / 3;
+  }
+
+  .gx-terminal {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .gx-monitor,
+  .gx-terminal {
+    transform: none;
+  }
+
+  .gx-monitor[data-keys="1"] {
+    --key-d: 28px;
+    --key-gap: 7px;
+  }
+
+  .gx-monitor-unit {
+    flex-direction: column;
+  }
+
+  /* previous on the left, next on the right, their arrows turned to match */
+  .gx-feedkeys {
+    flex-direction: row-reverse;
+    gap: 16px;
+  }
+
+  .gx-feedkey svg {
+    transform: rotate(90deg);
+  }
+
+  /* the instrument panels, flat to the viewer and as narrow as their hardware allows */
+  .gx-side {
+    width: var(--side-w);
+    gap: 6px;
+    padding: 11px 6px 10px;
+    transform: none;
+    box-shadow:
+      inset 0 1px 0 var(--rim),
+      inset 0 2px 2px -1px rgba(255, 255, 255, 0.16),
+      inset 1px 0 0 rgba(255, 255, 255, 0.07),
+      inset -1px 0 0 rgba(255, 255, 255, 0.04),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+      inset 0 -22px 26px -14px rgba(0, 0, 0, 0.55),
+      0 0 0 1.5px #000,
+      0 1.5px 0 1.5px var(--rim-soft),
+      var(--lean) 5px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .gx-side::before {
+    inset: 2px;
+    background-size: 7.5px 7.5px;
+  }
+
+  /* two groups a side: status lights and bus switches, reactor gauges and the release */
+  .gx-side .gx-opt,
+  .gx-side .gx-keys,
+  .gx-side .gx-readouts {
+    display: none;
+  }
+
+  .gx-side .gx-module {
+    flex: 1 1 auto;
+    justify-content: space-between;
+    padding: 5px 5px 6px;
+  }
+
+  .gx-side .gx-placard {
+    padding: 3px 9px 2.5px;
+    background-size: 4.5px 4.5px, 4.5px 4.5px, 512px 512px, 360px 150px, auto;
+    background-position: left 2.5px center, right 2.5px center, 70px 190px, 0 0, 0 0;
+  }
+
+  .gx-side .gx-engraved {
+    font-size: clamp(8px, 2.1vw, 9.5px);
+    letter-spacing: 0.06em;
+  }
+
+  .gx-annun {
+    gap: 2.5px;
+  }
+
+  .gx-annun i {
+    font-size: clamp(7.5px, 2vw, 8.5px);
+    letter-spacing: 0.04em;
+  }
+
+  .gx-switches i {
+    height: clamp(24px, 3.4vh, 32px);
+  }
+
+  .gx-gauges {
+    gap: 4px;
+  }
+
+  .gx-dial {
+    width: clamp(29px, 8vw, 46px);
+    border-width: 2.5px;
+  }
+
+  .gx-deck {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .gx-crt {
+    font-size: 10.5px;
+  }
+
+  .gx-hint {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .gx-nav a {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-stage,
+  .gx-monitor,
+  .gx-terminal {
+    transition-duration: 0.01s;
+  }
+
+  .gx-caret,
+  .gx-nosignal-ring {
+    animation: none;
+  }
+
+  .gx-feed,
+  .gx-feedkey-cap {
+    transition: none;
+  }
+}
+
+/* phone widths: four switches fit the bus panel, not five */
+@media (max-width: 440px) {
+  .gx-switches i:nth-child(5) {
+    display: none;
+  }
+}
+
+/* the narrowest phones: the longest label needs its letters a touch closer to fit its placard */
+@media (max-width: 360px) {
+  .gx-side .gx-engraved {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* short upright phones: the instruments keep their height, so the console takes more of
+   the screen and the mission computer keeps enough lines to read */
+@media (max-height: 700px) and (max-aspect-ratio: 9 / 10) {
+  .gx-cockpit {
+    --console-h: 70vh;
+  }
+}
+
+/* a phone on its side: too little height for two rows, so the screens share one and
+   the instrument panels are left off */
+@media (max-width: 820px) and (max-height: 520px) and (min-aspect-ratio: 9 / 10) {
+  .gx-side {
+    display: none;
+  }
+
+  .gx-dash {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .gx-monitor {
+    grid-area: 1 / 1;
+  }
+
+  .gx-terminal {
+    grid-area: 1 / 2;
+  }
+}
+
+/* narrow screens: smaller planet names so they stay inside the frame */
+@media (max-width: 640px) {
+  .gx-label {
+    padding: 10px 18px 9px;
+  }
+
+  .gx-label-name {
+    font-size: 12.5px;
+  }
+
+  .gx-label-sub {
+    font-size: 9.5px;
+  }
+}
