@@ -117,6 +117,7 @@ export const bio = {
   links: [
     { label: "GitHub", href: "https://github.com/rsrafik" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rachel-rafik-29841b2b1/" },
-    { label: "Résumé", href: "/Rachel_Rafik_Resume.pdf" },
+    // Hidden for now. Uncomment to bring the résumé link back.
+    // { label: "Résumé", href: "/Rachel_Rafik_Resume.pdf" },
   ],
 };
