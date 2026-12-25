@@ -686,7 +686,7 @@ export class GalaxyEngine {
     r.compile(spare, this.camera, this.scene);
     // the sky reading draws the output shader into a buffer, which is a variant of its own
     this.output.renderToScreen = false;
-    this.output.render(r, this.skyTarget, this.composer.readBuffer);
+    this.output.render(r, this.skyTarget, this.composer.readBuffer, 0, false);
     this.output.renderToScreen = true;
     r.setRenderTarget(null);
   }
@@ -752,7 +752,7 @@ export class GalaxyEngine {
     const r = this.renderer;
     // tone-mapped exactly as the screen is, onto a picture of the whole view a few pixels across
     this.output.renderToScreen = false;
-    this.output.render(r, this.skyTarget, shown);
+    this.output.render(r, this.skyTarget, shown, 0, false);
     this.output.renderToScreen = true;
     r.setRenderTarget(null);
     const x = Math.round(SKY_W * 0.2);
