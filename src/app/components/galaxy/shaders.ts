@@ -171,7 +171,64 @@ float craters(vec3 p) {
 
 #if PLANET_TYPE == 0
 #define BUMP 0.05
+// A world that is all sea (uParams.w). It has no continents and no ice caps:
+// only chains of small islands standing on pale reef shelves, under spiral
+// storms and long streaks of trade-wind cloud.
+Surf oceanWorld(vec3 P, float fw) {
+  Surf s;
+  vec3 q = P * 2.3 + uSeed;
+  float f0 = fw * 2.3;
+  vec3 warp = vec3(
+    fbm(q + vec3(5.2, 1.3, 7.1), f0, 3),
+    fbm(q + vec3(1.7, 9.2, 3.4), f0, 3),
+    fbm(q + vec3(8.3, 2.8, 4.5), f0, 3));
+  float h = fbm(q + warp * 1.4, f0, 9);
+  float sea = uParams.x;
+  float detail = fbm(q * 7.0 + 21.0, f0 * 7.0, 4);
+  // the sea floor shows through: abyss, open water, then the shelf round each island
+  float abyss = smoothstep(0.1, -0.35, h);
+  float shelf = smoothstep(sea - 0.14, sea - 0.01, h);
+  vec3 water = mix(uColD, uColD * vec3(0.16, 0.3, 0.58), abyss);
+  water = mix(water, uColB, shelf * shelf * 0.7);
+  float isLand = smoothstep(sea - 0.004, sea + 0.004, h);
+  float e = clamp((h - sea) / 0.2, 0.0, 1.0);
+  vec3 land = mix(uColC, uColA, smoothstep(0.2, 0.7, e + detail * 0.2)) * (0.9 + 0.4 * detail);
+  s.albedo = mix(water, land, isLand);
+  s.height = max(h, sea) + detail * 0.02 * isLand;
+  s.spec = mix(1.0, 0.03, isLand);
+  s.gloss = 180.0;
+  s.emissive = vec3(0.0);
+  // storms: a pair of cyclones, one north of the equator and one south, turning opposite ways
+  float cyc = 0.0;
+  for (int i = 0; i < 2; i++) {
+    float fi = float(i);
+    float lon = fi * 2.9 + uSeed.x * 3.0 + uTime * 0.0012;
+    float lat = (mod(fi, 2.0) < 0.5 ? 1.0 : -1.0) * (0.28 + 0.24 * fract(fi * 0.618 + uSeed.y));
+    vec3 c = vec3(cos(lat) * cos(lon), sin(lat), cos(lat) * sin(lon));
+    vec3 d3 = P - c;
+    float d = length(d3) / (0.3 + 0.13 * fract(fi * 0.37 + uSeed.z));
+    if (d < 1.0) {
+      vec3 t1 = normalize(cross(vec3(0.0, 1.0, 0.0), c));
+      vec3 t2 = cross(c, t1);
+      float ang = atan(dot(d3, t2), dot(d3, t1));
+      float n = fbm(P * 9.0 + uSeed + fi * 7.0, fw * 9.0, 4);
+      float arms = 0.5 + 0.5 * sin(2.0 * ang + sign(lat) * (6.5 * log(d + 0.07) + uTime * 0.03) + n * 2.2);
+      float body = smoothstep(1.0, 0.25, d);
+      float eye = smoothstep(0.035, 0.09, d);
+      float core = smoothstep(0.42, 0.1, d);
+      cyc = max(cyc, eye * body * max(core, smoothstep(0.35, 0.8, arms + n * 0.5)));
+    }
+  }
+  // and between them only a few thin wisps drawn out along the wind: the sea is left bare
+  float st = fbm(vec3(P.x * 2.2, P.y * 11.0, P.z * 2.2) + uSeed.zxy + vec3(uTime * 0.005, 0.0, 0.0), fw * 11.0, 6);
+  float puffs = fbm(P * 13.0 + uSeed.yzx + st, fw * 13.0, 4);
+  float streaks = smoothstep(0.3, 0.62, st + puffs * 0.3) * (0.25 + 0.35 * smoothstep(-0.25, 0.3, puffs));
+  s.cloud = clamp(max(cyc, streaks), 0.0, 1.0) * 0.95;
+  return s;
+}
+
 Surf surface(vec3 P, float fw) {
+  if (uParams.w > 0.5) return oceanWorld(P, fw);
   Surf s;
   vec3 q = P * 1.7 + uSeed;
   float f0 = fw * 1.7;

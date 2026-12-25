@@ -39,7 +39,7 @@ export interface Project {
 }
 
 /** The planet kinds, in the order the galaxy deals them out. */
-export const PLANET_KINDS = ["terran", "ringed", "volcanic", "ice", "desert"] as const;
+export const PLANET_KINDS = ["terran", "ringed", "volcanic", "ice", "desert", "ocean"] as const;
 export type PlanetKind = (typeof PLANET_KINDS)[number];
 
 export const MIN_ORBITS = 5;

@@ -42,6 +42,9 @@ import panoDesert from "../../../assets/pano-desert.jpg";
 // Bangerth, Wikimedia Commons, CC BY 4.0. Cut to the stretch between the two
 // groups of visitors, with a ship and the people on the far shore painted out.
 import panoIce from "../../../assets/pano-ice.jpg";
+// Moodies Well, South Africa, at dawn: "Moodies Well" by Jenelle van Heerden, Poly Haven, CC0.
+// The seaward half of the 16k panorama, from 15 degrees below the horizon to 50 above.
+import panoOcean from "../../../assets/pano-ocean.jpg";
 import photoBarren from "../../../assets/surface-barren.jpg";
 // Whole-surface maps wrapped around the planets in the galaxy view. From the
 // Solar System Scope texture library (solarsystemscope.com/textures), based on
@@ -132,9 +135,10 @@ interface SurfacePhoto {
   /**
    * Set when the picture is a panorama, shown as the ship's surroundings: how
    * far along it (0 to 1) the ship faces, the elevation in degrees of its
-   * bottom and top edges, and how much of a full turn it covers.
+   * bottom and top edges, and how much of a full turn it covers. With `water`,
+   * only its sky is shown: below the horizon the sea is drawn live, and moves.
    */
-  pano?: { heading: number; band: [number, number]; span: number };
+  pano?: { heading: number; band: [number, number]; span: number; water?: boolean };
 }
 
 // A photograph of real ground: NASA, Apollo 17 lunar surface panorama (jsc2004e52776).
@@ -143,6 +147,8 @@ const PHOTO_DESERT: SurfacePhoto = { src: panoDesert, focus: 0.3, peak: 0.85, pa
 // A 108-degree stretch, shown a little wider than it was shot so that one
 // pixel of it lands on about one pixel of a sharp screen.
 const PHOTO_ICE: SurfacePhoto = { src: panoIce, focus: 0.5, peak: 0.8, pano: { heading: 0.52, band: [-22.4, 21.6], span: 0.3 } };
+// faces a little left of the middle, which keeps the far headland out of the window
+const PHOTO_OCEAN: SurfacePhoto = { src: panoOcean, focus: 0.5, peak: 0.85, pano: { heading: 0.4, band: [-15, 50], span: 0.5, water: true } };
 const PHOTO_BARREN: SurfacePhoto = { src: photoBarren, focus: 0.3, sky: { key: "black", until: 0.34 }, peak: 0.82 };
 
 /** The windscreen is roughly this much of the screen's height, from the top. */
@@ -230,6 +236,24 @@ const PROJECT_STYLES: Style[] = [
     altitude: 0.035,
     surfacePhoto: PHOTO_DESERT,
     map: mapDesert,
+  },
+  {
+    kind: "Ocean world",
+    type: 0,
+    radius: 2.5,
+    tilt: 0.36,
+    spin: 0.05,
+    // island rock, the turquoise of the reef shallows, sand, and the open sea
+    colors: ["#7d7460", "#2fc4b6", "#dccfa6", "#0f5f96", "#000000"],
+    atm: "#62d2e6",
+    atmStrength: 1,
+    shell: 1.07,
+    // the first value is the sea level, high enough to drown all but a few island
+    // chains; the last marks it for the shader as a world with no continents
+    params: [0.3, 0, 0, 1],
+    accent: "#7fd8f2",
+    altitude: 0.035,
+    surfacePhoto: PHOTO_OCEAN,
   },
 ];
 
@@ -1599,6 +1623,8 @@ export class GalaxyEngine {
         uExposure: { value: this.renderer.toneMappingExposure },
         uPeak: { value: 0.9 },
         uFade: { value: 1 },
+        uWater: { value: 0 },
+        uTime: this.uTime,
       },
       transparent: true,
       depthTest: false,
@@ -1867,6 +1893,7 @@ export class GalaxyEngine {
       u.uHeading.value = spec.pano.heading;
       u.uSpan.value = spec.pano.span;
       u.uPeak.value = spec.peak ?? 0.9;
+      u.uWater.value = spec.pano.water ? 1 : 0;
       u.uFade.value = 1;
       u.uLook.value.set(0, 0);
       u.uMap.value = tex;

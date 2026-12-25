@@ -120,7 +120,45 @@ uniform float uSharpen;
 uniform float uExposure;
 uniform float uPeak;
 uniform float uFade;
+// 1 where the picture looks out over open sea: everything below its horizon is
+// then drawn live, as moving water that reflects the picture's own sky
+uniform float uWater;
+uniform float uTime;
 varying vec3 vDir;
+
+// Water, in metres. The ship's eye is this far above the mean sea level.
+#define SEA_EYE 7.0
+#define SEA_AMP 1.5
+#define SEA_OCT 30.0
+
+// The height of the sea at a point, about its mean level. It is a sum of swells
+// running towards the ship from a spread of bearings, each shorter and lower
+// than the last and each carried along a little by those before it, which is
+// what gathers water into sharp crests and long flat troughs. Each swell moves
+// at the speed water of its length does. Only the first n are summed, the last
+// of them faded in, so that waves too small to see at a distance leave no noise.
+float seaHeight(vec2 p, float n) {
+  float f = 0.15;
+  float a = 1.0;
+  float sum = 0.0;
+  float tot = 0.0;
+  for (int i = 0; i < int(SEA_OCT); i++) {
+    float fi = float(i);
+    float w = clamp(n - fi, 0.0, 1.0);
+    if (w > 0.0) {
+      float ang = 0.3 + 1.05 * sin(fi * 2.399 + 0.6);
+      vec2 dir = vec2(sin(ang), cos(ang));
+      float x = dot(dir, p) * f + uTime * sqrt(9.8 * f) + fi * 1.7;
+      float e = exp(sin(x) - 1.0);
+      p -= dir * e * cos(x) * a * (0.3 / f) * w;
+      sum += (e - 0.47) * a * w;
+    }
+    tot += a;
+    a *= 0.83;
+    f *= 1.17;
+  }
+  return SEA_AMP * sum / tot * 4.0;
+}
 
 vec3 untone(vec3 c) {
   const mat3 IN = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777);
@@ -135,10 +173,71 @@ vec3 untone(vec3 c) {
   return max(inverse(IN) * v, 0.0) * 0.6 / uExposure;
 }
 
+// the picture's sky in a given direction, never lower than just clear of its horizon
+vec3 skyAt(float yaw, float pitch) {
+  float v = (clamp(pitch, 0.012, uBand.y) - uBand.x) / (uBand.y - uBand.x);
+  return texture2D(uMap, vec2(clamp(uHeading + yaw / (6.2831853 * uSpan), 0.002, 0.998), min(v, 0.998))).rgb;
+}
+
+vec3 sea(float yaw, float pitch) {
+  vec3 rd = vec3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch));
+  float down = max(-rd.y, 1e-4);
+  // where the ray meets the mean level, and how much sea one pixel covers there:
+  // little across the view, a great deal along it near the horizon
+  float t = SEA_EYE / down;
+  vec2 gnd = rd.xz * t;
+  float across = max(min(length(dFdx(gnd)), length(dFdy(gnd))), 0.004);
+  float along = max(max(length(dFdx(gnd)), length(dFdy(gnd))), across);
+  // waves shorter than two pixels across are left out
+  float n = clamp(log(3.1416 / (0.15 * across)) / log(1.17), 3.0, SEA_OCT);
+  // walk the ray down onto the surface; the big swells are enough to place it
+  float nm = min(n, 12.0);
+  float tt = (SEA_EYE - SEA_AMP * 2.2) / down;
+  vec3 p = vec3(0.0);
+  for (int i = 0; i < 28; i++) {
+    p = vec3(0.0, SEA_EYE, 0.0) + rd * tt;
+    float gap = p.y - seaHeight(p.xz, nm);
+    if (gap < 0.002 * tt) break;
+    tt += gap / (down + 0.55);
+  }
+  // the slope there, measured over the pixel's footprint so that it is already smoothed
+  vec2 fw = normalize(rd.xz);
+  vec2 sd = vec2(fw.y, -fw.x);
+  float ea = max(0.5 * along, 0.03);
+  float es = max(0.5 * across, 0.03);
+  float h0 = seaHeight(p.xz, n);
+  float hf = seaHeight(p.xz + fw * ea, n);
+  float hs = seaHeight(p.xz + sd * es, n);
+  vec2 grad = fw * (hf - h0) / ea + sd * (hs - h0) / es;
+  vec3 nrm = normalize(vec3(-grad.x, 1.0, -grad.y));
+  // Slopes too small to draw still tip the surface every way at once, so far-off
+  // water mirrors a blur of sky from well above the horizon, never the horizon itself.
+  float lost = 1.0 - exp(-along / 6.0);
+  float cosv = max(dot(nrm, -rd), 0.0);
+  vec3 r = reflect(rd, nrm);
+  float ryaw = atan(r.x, r.z);
+  float rpitch = max(asin(clamp(abs(r.y), 0.0, 1.0)), 0.03) + 0.16 * lost;
+  vec3 sky = 0.5 * (skyAt(ryaw, rpitch) + skyAt(ryaw + 0.05, rpitch * 1.6 + 0.03));
+  float fres = 0.02 + 0.98 * pow(1.0 - cosv, 5.0);
+  fres = mix(fres, 0.5, lost * 0.75);
+  // the water's own colour: sky light that went in and came back out, blue-green and dim
+  vec3 high = skyAt(yaw, 0.7);
+  vec3 body = high * vec3(0.07, 0.2, 0.25);
+  // brighter where a crest is thin enough for light to pass through
+  body += high * vec3(0.03, 0.14, 0.12) * smoothstep(0.1, 1.6, h0) * (1.0 - lost);
+  vec3 col = mix(body, sky, fres);
+  // the last of it melts into the haze on the horizon
+  return mix(col, skyAt(yaw, 0.0), smoothstep(-0.012, -0.0015, pitch) * 0.85);
+}
+
 void main() {
   vec3 d = uFrame * normalize(vDir);
   float yaw = atan(d.x, d.z) + uLook.x;
   float pitch = asin(clamp(d.y, -1.0, 1.0)) + uLook.y;
+  if (uWater > 0.5 && pitch < 0.0) {
+    gl_FragColor = vec4(untone(clamp(sea(yaw, pitch), 0.0, 1.0)), uFade);
+    return;
+  }
   float v = (pitch - uBand.x) / (uBand.y - uBand.x);
   // Below the picture's bottom edge there is nothing to show, and holding its last
   // row of pixels draws them out into vertical streaks under a hard line. The console
