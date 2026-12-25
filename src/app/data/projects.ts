@@ -71,10 +71,10 @@ export const projects: Project[] = [
     name: "rrafik.tech",
     tagline: "The site you are flying through",
     description:
-      "My personal site: scroll-driven sections, a fullscreen menu, an art gallery with its own loading sequence, and now this galaxy.",
+      "My personal site, built as a galaxy you can fly through. Every project is a planet on its own orbit around a star that stands in for me. Select one and you land on it in a cockpit, where a monitor shows the work and the mission computer types out its story. The stars, planets and landscapes are drawn with Three.js and custom GLSL shaders.",
     image: imgSite,
-    imageAlt: "Pond in the Woods, the painting on the home page",
-    tech: ["React", "TypeScript", "Vite", "TailwindCSS", "Motion", "Three.js"],
+    imageAlt: "Pond in the Woods, the painting from the site's first home page",
+    tech: ["React", "TypeScript", "Vite", "Three.js", "GLSL", "TailwindCSS"],
     link: { label: "View the source", href: "https://github.com/rsrafik/rrafiktech", external: true },
   },
   {
