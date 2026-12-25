@@ -139,7 +139,16 @@ void main() {
   vec3 d = uFrame * normalize(vDir);
   float yaw = atan(d.x, d.z) + uLook.x;
   float pitch = asin(clamp(d.y, -1.0, 1.0)) + uLook.y;
-  float v = clamp((pitch - uBand.x) / (uBand.y - uBand.x), 0.002, 0.998);
+  float v = (pitch - uBand.x) / (uBand.y - uBand.x);
+  // Below the picture's bottom edge there is nothing to show, and holding its last
+  // row of pixels draws them out into vertical streaks under a hard line. The console
+  // covers that part of the view while parked, but not as it fades on the way out.
+  // So the ground carries on past the edge instead: the picture folded back on
+  // itself, drawn out more the further down it goes, as ground underfoot is, and
+  // never reaching back up as far as the horizon.
+  float reach = max(-uBand.x / (uBand.y - uBand.x), 0.04) * 0.6;
+  if (v < 0.0) v = reach * (1.0 - exp(v / reach));
+  v = clamp(v, 0.002, 0.998);
   vec2 uv = vec2(uHeading + yaw / (6.2831853 * uSpan), v);
   vec3 px = texture2D(uMap, uv).rgb;
   // The picture is shown larger than it was shot, which softens it. Push each
