@@ -1,4 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Michroma&family=Exo+2:wght@300;400;500;600&family=Share+Tech+Mono&family=Barlow+Semi+Condensed:wght@600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+/* The typefaces, served from this site itself (the @fontsource packages, bundled by
+   Vite) so that nothing here waits on, or breaks without, a third-party font host. */
+@import "@fontsource/michroma/latin-400.css";
+@import "@fontsource/exo-2/latin-300.css";
+@import "@fontsource/exo-2/latin-400.css";
+@import "@fontsource/exo-2/latin-500.css";
+@import "@fontsource/exo-2/latin-600.css";
+@import "@fontsource/share-tech-mono/latin-400.css";
+@import "@fontsource/barlow-semi-condensed/latin-600.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
 
 /* The Star Wars-style lettering used for names: Star Jedi (Boba Fonts, free for
    personal use only), served from this site's own public/fonts/ folder. */
