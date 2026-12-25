@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Placeholder for the GeoProbe monitor: an invented street map with a route and a
+       nearest-neighbour search drawn on it. Swap for a real figure when there is one. -->
+  <rect width="1600" height="1000" fill="#07121c"/>
+  <g fill="none" stroke="#143247" stroke-width="2">
+    <path d="M0 140H1600M0 300H1600M0 470H1600M0 640H1600M0 820H1600"/>
+    <path d="M150 0V1000M360 0V1000M590 0V1000M830 0V1000M1060 0V1000M1290 0V1000M1480 0V1000"/>
+  </g>
+  <g fill="none" stroke="#1d4a66" stroke-width="5" stroke-linecap="round">
+    <path d="M-20 720C260 660 420 560 640 520S1080 420 1620 250"/>
+    <path d="M240 -20C300 260 430 420 520 640S640 900 700 1020"/>
+    <path d="M980 -20C940 220 1010 400 1130 560S1330 860 1360 1020"/>
+  </g>
+  <path d="M0 905C240 880 420 930 700 900S1200 850 1600 895V1000H0Z" fill="#0b2a40"/>
+  <path d="M360 640V470H590V300H1060V470H1130" fill="none" stroke="#49d6c4" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="1130" cy="470" r="150" fill="#49d6c4" fill-opacity="0.07" stroke="#49d6c4" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 9"/>
+  <g fill="#8fb6cc">
+    <circle cx="1060" cy="380" r="7"/><circle cx="1215" cy="430" r="7"/><circle cx="1180" cy="560" r="7"/>
+    <circle cx="1010" cy="520" r="7"/><circle cx="1340" cy="300" r="7"/><circle cx="760" cy="700" r="7"/>
+    <circle cx="470" cy="210" r="7"/><circle cx="210" cy="400" r="7"/>
+  </g>
+  <g stroke="#49d6c4" stroke-opacity="0.6" stroke-width="2">
+    <path d="M1130 470L1060 380M1130 470L1215 430M1130 470L1180 560M1130 470L1010 520"/>
+  </g>
+  <circle cx="360" cy="640" r="13" fill="#07121c" stroke="#49d6c4" stroke-width="6"/>
+  <circle cx="1130" cy="470" r="13" fill="#49d6c4"/>
+</svg>

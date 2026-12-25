@@ -7,10 +7,13 @@ import imgCharcoal6 from "../../assets/artwork-6.png";
 import imgSite from "../../assets/pond-in-the-woods.png";
 import imgElemental from "../../assets/elemental-beauty.jpg";
 import imgJurix from "../../assets/jurix.jpg";
+import imgGeoProbe from "../../assets/geoprobe-placeholder.svg";
 import imgPortrait from "../../assets/rachel-rafik.webp";
 
 /**
  * Every entry here becomes one planet on its own orbit ring in the galaxy.
+ * The entries are in orbit order, innermost first: hot rock nearest the star, then
+ * the temperate worlds, then the giants out past the frost line.
  * Add a project and a new ring + planet appears; while there are fewer than
  * MIN_ORBITS projects the remaining rings get dim, unlit placeholder planets.
  */
@@ -44,39 +47,10 @@ export type PlanetKind = (typeof PLANET_KINDS)[number];
 
 export const MIN_ORBITS = 5;
 
-// DRAFT CONTENT: the first two entries are built from what is already on this
-// site, the last two from the projects' own READMEs. Replace / extend freely.
+// DRAFT CONTENT: Charcoal Portfolio and rrafik.tech are built from what is already
+// on this site, Jurix and Elemental Beauty from the projects' own READMEs, and
+// GeoProbe from the résumé. Replace / extend freely.
 export const projects: Project[] = [
-  {
-    id: "charcoal-portfolio",
-    name: "Charcoal Portfolio",
-    tagline: "Selected works in charcoal and graphite",
-    description:
-      "A gallery of six drawings, among them The Performer, Bound, Severed Soul and King Among Gods. Charcoal is my specialization, and this collection is where the art side of my work lives.",
-    image: imgCharcoal,
-    imageAlt: "The Performer, charcoal on paper",
-    gallery: [
-      { src: imgCharcoal, alt: "The Performer, charcoal on paper" },
-      { src: imgCharcoal2, alt: "Bound, charcoal on canvas" },
-      { src: imgCharcoal3, alt: "Severed Soul, charcoal on paper" },
-      { src: imgCharcoal4, alt: "The Chosen One, charcoal on paper" },
-      { src: imgCharcoal5, alt: "King Among Gods, graphite on paper" },
-      { src: imgCharcoal6, alt: "Skullborne, charcoal on paper" },
-    ],
-    fit: "contain",
-    tech: ["Charcoal", "Graphite", "Paper", "Canvas"],
-  },
-  {
-    id: "rrafik-tech",
-    name: "rrafik.tech",
-    tagline: "The site you are flying through",
-    description:
-      "My personal site, built as a galaxy you can fly through. Every project is a planet on its own orbit around a star that stands in for me. Select one and you land on it in a cockpit, where a monitor shows the work and the mission computer types out its story. The stars, planets and landscapes are drawn with Three.js and custom GLSL shaders.",
-    image: imgSite,
-    imageAlt: "Pond in the Woods, the painting from the site's first home page",
-    tech: ["React", "TypeScript", "Vite", "Three.js", "GLSL", "TailwindCSS"],
-    link: { label: "View the source", href: "https://github.com/rsrafik/rrafiktech", external: true },
-  },
   {
     id: "jurix",
     name: "Jurix",
@@ -99,6 +73,52 @@ export const projects: Project[] = [
     imageAlt: "The Elemental Beauty landing page",
     tech: ["Next.js", "React", "Tailwind", "Express", "Prisma", "PostgreSQL", "WebGL"],
     link: { label: "Visit elementalbeauty.org", href: "https://elementalbeauty.org", external: true },
+    planet: "terran",
+  },
+  {
+    // The repository is private and the paper is not out: everything said here is
+    // already on the résumé, and there is no link to the code.
+    id: "geoprobe",
+    name: "GeoProbe",
+    tagline: "Research on whether LLMs can answer questions about real places",
+    description:
+      "Ongoing research with PhD researchers at Purdue on making language models reliable at real-world location questions. I wrote a benchmark of 165 queries over OpenStreetMap data, with the ground truth computed in PostGIS, covering nearest-neighbour search, routing and spatial joins. Answering on their own, the models scored near-zero F1. Grounded in deterministic PostGIS tools through the Model Context Protocol, they reached 100% accuracy.",
+    // a drawn stand-in until there is a figure that can be shown
+    image: imgGeoProbe,
+    imageAlt: "A drawn street map with a route and a nearest-place search marked on it",
+    tech: ["Python", "PostgreSQL", "PostGIS", "OpenStreetMap", "MCP", "LLMs"],
+    planet: "ocean",
+  },
+  {
+    id: "rrafik-tech",
+    name: "rrafik.tech",
+    tagline: "The site you are flying through",
+    description:
+      "My personal site, built as a galaxy you can fly through. Every project is a planet on its own orbit around a star that stands in for me. Select one and you land on it in a cockpit, where a monitor shows the work and the mission computer types out its story. The stars, planets and landscapes are drawn with Three.js and custom GLSL shaders.",
+    image: imgSite,
+    imageAlt: "Pond in the Woods, the painting from the site's first home page",
+    tech: ["React", "TypeScript", "Vite", "Three.js", "GLSL", "TailwindCSS"],
+    link: { label: "View the source", href: "https://github.com/rsrafik/rrafiktech", external: true },
+    planet: "ringed",
+  },
+  {
+    id: "charcoal-portfolio",
+    name: "Charcoal Portfolio",
+    tagline: "Selected works in charcoal and graphite",
+    description:
+      "A gallery of six drawings, among them The Performer, Bound, Severed Soul and King Among Gods. Charcoal is my specialization, and this collection is where the art side of my work lives.",
+    image: imgCharcoal,
+    imageAlt: "The Performer, charcoal on paper",
+    gallery: [
+      { src: imgCharcoal, alt: "The Performer, charcoal on paper" },
+      { src: imgCharcoal2, alt: "Bound, charcoal on canvas" },
+      { src: imgCharcoal3, alt: "Severed Soul, charcoal on paper" },
+      { src: imgCharcoal4, alt: "The Chosen One, charcoal on paper" },
+      { src: imgCharcoal5, alt: "King Among Gods, graphite on paper" },
+      { src: imgCharcoal6, alt: "Skullborne, charcoal on paper" },
+    ],
+    fit: "contain",
+    tech: ["Charcoal", "Graphite", "Paper", "Canvas"],
     planet: "ice",
   },
 ];
