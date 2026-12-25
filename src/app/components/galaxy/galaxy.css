@@ -1194,8 +1194,10 @@
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(12px, 1.8vw, 30px);
-  padding: clamp(14px, 1.9vh, 22px) clamp(14px, 1.5vw, 24px) clamp(12px, 1.7vh, 20px);
+  /* the screens, and under them the note that says they enlarge */
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(5px, 0.8vh, 9px) clamp(12px, 1.8vw, 30px);
+  padding: clamp(14px, 1.9vh, 22px) clamp(14px, 1.5vw, 24px) clamp(8px, 1.1vh, 13px);
   border-radius: 6px 6px 4px 4px;
   background-color: #15181b;
   background-image:
@@ -1214,6 +1216,46 @@
     0 -1px 0 1.5px rgba(0, 0, 0, 0.7),
     0 1.5px 0 1.5px var(--rim-soft);
   perspective: 1500px;
+}
+
+/* The note under the screens. Its lettering sits below the monitor, and a scribed
+   line runs on from it under the terminal and turns up at each end, so the one
+   note is seen to belong to both. */
+.gx-zoomhint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.gx-zoomhint .gx-engraved {
+  flex: none;
+  overflow: visible;
+  font-size: clamp(9.5px, 0.76vw, 11px);
+  letter-spacing: 0.16em;
+  color: #f4efe2;
+}
+
+.gx-zoomhint::before,
+.gx-zoomhint::after {
+  content: "";
+  height: 6px;
+  margin-bottom: 1px;
+  border-bottom: 1px solid rgba(233, 228, 214, 0.6);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9));
+}
+
+.gx-zoomhint::before {
+  flex: none;
+  width: 12px;
+  border-left: 1px solid rgba(233, 228, 214, 0.6);
+}
+
+.gx-zoomhint::after {
+  flex: 1;
+  border-right: 1px solid rgba(233, 228, 214, 0.6);
 }
 
 /* a row of rivets under its top edge */
@@ -2155,6 +2197,11 @@
 
   .gx-screens::before,
   .gx-screens::after {
+    display: none;
+  }
+
+  /* no binnacle, so nowhere to stencil its note */
+  .gx-zoomhint {
     display: none;
   }
 

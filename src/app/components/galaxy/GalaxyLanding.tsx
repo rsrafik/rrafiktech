@@ -836,6 +836,11 @@ function Cockpit({
                   </div>
                 </div>
               </div>
+
+              {/* a stencilled note for the crew, bracketing both screens: either one enlarges */}
+              <div className="gx-zoomhint" aria-hidden="true">
+                <span className="gx-engraved">Select either display to magnify</span>
+              </div>
             </div>
 
             <aside className="gx-side gx-side-r" aria-hidden="true">
