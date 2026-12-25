@@ -117,7 +117,9 @@ export const bio = {
   links: [
     { label: "GitHub", href: "https://github.com/rsrafik" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rachel-rafik-29841b2b1/" },
-    // Hidden for now. Uncomment to bring the résumé link back.
+    // Hidden for now, and the PDF itself is off the site: it carries a phone number and
+    // an email, so it sits in archive/ (never published). To bring the link back, put a
+    // copy without those details in public/ and uncomment this.
     // { label: "Résumé", href: "/Rachel_Rafik_Resume.pdf" },
   ],
 };
